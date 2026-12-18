@@ -1,0 +1,2791 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>রক্ত বন্ধু — লক্ষ্মীপুর ব্লাড ডোনার (Blood Bond Lakshmipur)</title>
+<meta name="description" content="লক্ষ্মীপুর জেলায় রক্তদাতা খুঁজুন বা রক্তের অনুরোধ জানান। বিনামূল্যে, দ্রুত ও নিরাপদ রক্তদান সংযোগ — Blood Bond is a free blood-donor and blood-request platform for Lakshmipur, Bangladesh.">
+<link rel="canonical" href="https://blood-bond-lakshmipur.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="রক্ত বন্ধু — লক্ষ্মীপুর ব্লাড ডোনার (Blood Bond Lakshmipur)">
+<meta property="og:description" content="লক্ষ্মীপুর জেলায় রক্তদাতা খুঁজুন বা রক্তের অনুরোধ জানান। বিনামূল্যে, দ্রুত ও নিরাপদ রক্তদান সংযোগ — Blood Bond is a free blood-donor and blood-request platform for Lakshmipur, Bangladesh.">
+<meta property="og:url" content="https://blood-bond-lakshmipur.netlify.app/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#c81e2c">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:#fff;color-scheme:light}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+/* Layout: one narrow column; four tabs (requests, donors, camps, info); cards led by a blood-group or date badge. */
+:root {
+  --bg: #F7F5F6;
+  --surface: #FFFFFF;
+  --ink: #231A1D;
+  --muted: #6B5D62;
+  --line: #E5DCDF;
+  --accent: #B0102A;
+  --on-accent: #FFFFFF;
+  --accent-soft: #FBE7EA;
+  --ok: #17693F;
+  --ok-soft: #E1F2E8;
+  --warn: #8A5200;
+  --warn-soft: #FAEDD3;
+  --font-body: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-display: "Anek Bangla", "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161113;
+    --surface: #211A1D;
+    --ink: #F3ECEE;
+    --muted: #A8999E;
+    --line: #3A2F33;
+    --accent: #FF5C73;
+    --on-accent: #2A0A10;
+    --accent-soft: #3B1A21;
+    --ok: #5BD08F;
+    --ok-soft: #17301F;
+    --warn: #F0B454;
+    --warn-soft: #382A10;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161113;
+  --surface: #211A1D;
+  --ink: #F3ECEE;
+  --muted: #A8999E;
+  --line: #3A2F33;
+  --accent: #FF5C73;
+  --on-accent: #2A0A10;
+  --accent-soft: #3B1A21;
+  --ok: #5BD08F;
+  --ok-soft: #17301F;
+  --warn: #F0B454;
+  --warn-soft: #382A10;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-block: 20px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.top { display: flex; align-items: center; gap: 12px; }
+.top > div { flex: 1; min-width: 0; }
+.drop { color: var(--accent); flex: none; }
+h1 { font: 800 30px/1.15 var(--font-display); margin: 0; text-wrap: balance; }
+.sub { margin: 2px 0 0; color: var(--muted); font-size: 15px; text-wrap: balance; }
+.langbtn { flex: none; font: 600 14px/1 var(--font-body); min-height: 38px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+
+.notice { margin: 0; padding: 10px 14px; border-radius: var(--radius); background: var(--warn-soft); color: var(--warn); font-size: 15px; }
+.banner { margin: 0; padding: 10px 14px; border-radius: var(--radius); background: var(--ok-soft); color: var(--ok); font-size: 15px; font-weight: 500; }
+.adminbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 10px 14px; border-radius: var(--radius); border: 1px dashed var(--accent); font-size: 15px; }
+.adminbar strong { color: var(--accent); }
+
+.tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: var(--line); }
+.tab { font: 600 15px/1.2 var(--font-body); min-height: 46px; padding: 8px 6px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--surface); color: var(--ink); }
+
+.btn { font: 500 16px/1.2 var(--font-body); min-height: 46px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+.btn.small { min-height: 38px; padding: 6px 12px; font-size: 14px; }
+.btn.danger { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.btn:disabled { opacity: .55; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.panel h2 { font: 800 20px/1.2 var(--font-display); margin: 0; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+.field label { font-size: 14px; font-weight: 500; color: var(--muted); }
+input, select, textarea {
+  width: 100%; min-width: 0; font: 400 16px/1.4 var(--font-body);
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--ink);
+}
+textarea { min-height: 76px; resize: vertical; }
+.hint { margin: 0; font-size: 14px; color: var(--muted); }
+.err { margin: 0; font-size: 15px; color: var(--accent); min-height: 1.2em; }
+.row-end { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.filters { display: flex; flex-direction: column; gap: 10px; }
+.filterrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 600 15px/1 var(--font-display); min-width: 48px; min-height: 40px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.check { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); }
+.check input { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
+
+.status { margin: 0; color: var(--muted); font-size: 15px; }
+.toast { margin: 0; padding: 10px 14px; border-radius: var(--radius); background: var(--ok-soft); color: var(--ok); font-size: 15px; }
+.toast.bad { background: var(--accent-soft); color: var(--accent); }
+
+.list { display: flex; flex-direction: column; gap: 10px; }
+.card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+.card.done { opacity: .66; }
+.card.flag { border-color: var(--accent); }
+.badge { width: 58px; height: 58px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 800 23px/1 var(--font-display); }
+.badge.cal { font-size: 22px; line-height: 1; align-content: center; gap: 2px; }
+.badge.cal small { display: block; font: 600 12px/1 var(--font-body); }
+.card.urgent .badge { background: var(--accent); color: var(--on-accent); }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.body h3 { margin: 0; font: 800 18px/1.25 var(--font-display); overflow-wrap: anywhere; }
+.where { margin: 0; color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 13px; line-height: 1.4; padding: 2px 10px; border-radius: 99px; background: var(--line); color: var(--ink); }
+.pill.hot { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); font-weight: 500; }
+.pill.warn { background: var(--warn-soft); color: var(--warn); font-weight: 500; }
+.pill.bad { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.pill.quiet { background: transparent; color: var(--muted); padding-left: 0; }
+.note { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 10px; margin-top: 4px; border-top: 1px dashed var(--line); }
+.who { font-weight: 500; overflow-wrap: anywhere; }
+.num { font-variant-numeric: tabular-nums; letter-spacing: .02em; user-select: all; }
+.call { font-size: 14px; color: var(--accent); }
+.manage { display: flex; flex-wrap: wrap; gap: 6px; }
+.share { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.share span { font-size: 14px; color: var(--muted); }
+
+.empty { padding: 28px 16px; text-align: center; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
+.empty strong { display: block; font: 800 18px/1.3 var(--font-display); color: var(--ink); margin-bottom: 4px; }
+.foot { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+
+.info { display: flex; flex-direction: column; gap: 14px; }
+.info h2 { font: 800 19px/1.25 var(--font-display); margin: 0; }
+.info ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font: 800 16px/1.2 var(--font-display); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; width: 100%; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; }
+.stat strong { font: 800 20px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--muted); }
+details.panel summary { cursor: pointer; font: 800 19px/1.25 var(--font-display); }
+details.panel[open] summary { margin-bottom: 8px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---- additions: home, quotes, countdown, notifications, admin ---- */
+.top { gap: 8px; }
+.bell { position: relative; flex: none; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.bell .dot { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font: 600 12px/20px var(--font-body); text-align: center; font-variant-numeric: tabular-nums; }
+.tabs { grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); }
+.tab { font-size: 14px; padding: 8px 4px; overflow-wrap: anywhere; }
+.check { align-items: flex-start; }
+.check input { margin-top: 2px; }
+.check.inline { align-items: center; }
+
+.home { display: flex; flex-direction: column; gap: 16px; }
+.hero { background: var(--accent-soft); border-radius: var(--radius); padding: 22px 18px; display: flex; flex-direction: column; gap: 10px; }
+.hero svg { color: var(--accent); }
+.hero h2 { font: 800 32px/1.15 var(--font-display); margin: 0; text-wrap: balance; }
+.hero .tag { margin: 0; font-size: 18px; text-wrap: balance; }
+.hero .slogan { margin: 0; font: 800 17px/1.4 var(--font-display); color: var(--accent); text-wrap: balance; }
+.hero .actions { margin-top: 6px; }
+.quote { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.quote p { margin: 0; font: 600 19px/1.6 var(--font-display); text-wrap: balance; overflow-wrap: anywhere; }
+.quote .btn { align-self: flex-end; }
+.quote.tint { background: var(--accent-soft); border-color: transparent; }
+.quote.compact p { font-size: 17px; }
+.mot { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.mot h2 { font: 800 22px/1.25 var(--font-display); margin: 0; text-wrap: balance; }
+.mot p { margin: 0; text-wrap: pretty; }
+.sec { font: 800 19px/1.25 var(--font-display); margin: 6px 0 0; }
+.sec small { font: 400 14px/1 var(--font-body); color: var(--muted); }
+.sitefoot { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); text-align: center; }
+.sitefoot p { margin: 0; color: var(--muted); font-size: 15px; text-wrap: balance; }
+.sitefoot .fl1 { font: 800 17px/1.35 var(--font-display); color: var(--ink); }
+.sitefoot .fl3 { font: 800 17px/1.35 var(--font-display); color: var(--accent); }
+.sitefoot .quote { text-align: left; }
+
+.cd { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
+.cd p { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.cd .cd-main { font-weight: 600; }
+.cd.due { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+.cd.due .hint { color: var(--ok); }
+.bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+
+.nlist { display: flex; flex-direction: column; }
+.nitem { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 10px; align-items: start; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.nitem:last-child { border-bottom: 0; }
+.nitem .nd { width: 10px; height: 10px; margin-top: 8px; border-radius: 99px; background: transparent; border: 1px solid var(--line); }
+.nitem.new .nd { background: var(--accent); border-color: var(--accent); }
+.nitem.bad .t { color: var(--accent); }
+.nitem small { display: block; color: var(--muted); font-size: 13px; }
+
+.rows { display: flex; flex-direction: column; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row .grow { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.row .grow strong { display: block; }
+.row small { display: block; color: var(--muted); font-size: 13px; }
+.adminhint { margin: 0; font-size: 14px; color: var(--muted); }
+.mapnote { font-size: 13px; color: var(--muted); }
+.sources { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.sources a { color: var(--accent); overflow-wrap: anywhere; }
+input[type="file"] { padding: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <svg class="drop" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path d="M12 2.5c3.2 4.3 6.5 7.7 6.5 11.4a6.5 6.5 0 0 1-13 0C5.5 10.2 8.8 6.8 12 2.5z" fill="currentColor"/></svg>
+    <div>
+      <h1 data-t="appName">রক্ত বন্ধু</h1>
+      <p class="sub" data-t="sub"></p>
+    </div>
+    <button id="bellBtn" class="bell" type="button" data-al="notifTitle" aria-expanded="false" aria-controls="notifPanel">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 16a1 1 0 0 0 .9 1.5h13.4a1 1 0 0 0 .9-1.5L18 12.6V9a6 6 0 0 0-6-6zm-2.2 15a2.2 2.2 0 0 0 4.4 0z" fill="currentColor"/></svg>
+      <span id="bellDot" class="dot" hidden></span>
+    </button>
+    <button id="langBtn" class="langbtn" type="button">English</button>
+  </header>
+
+  <p id="notice" class="notice" hidden></p>
+
+  <section id="notifPanel" class="panel" hidden>
+    <h2 data-t="notifTitle"></h2>
+    <div id="notifList" class="nlist"></div>
+    <p class="hint" data-t="notifNote"></p>
+  </section>
+
+  <div id="adminBar" class="adminbar" hidden>
+    <strong data-t="adminOn"></strong>
+    <span id="adminCount"></span>
+    <label class="check"><input type="checkbox" id="onlyFlag"> <span data-t="onlyFlag"></span></label>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button id="tab-home" class="tab" role="tab" type="button" aria-selected="true"></button>
+    <button id="tab-requests" class="tab" role="tab" type="button" aria-selected="false"></button>
+    <button id="tab-donors" class="tab" role="tab" type="button" aria-selected="false"></button>
+    <button id="tab-camps" class="tab" role="tab" type="button" aria-selected="false"></button>
+    <button id="tab-hospitals" class="tab" role="tab" type="button" aria-selected="false"></button>
+    <button id="tab-volunteers" class="tab" role="tab" type="button" aria-selected="false"></button>
+    <button id="tab-info" class="tab" role="tab" type="button" aria-selected="false"></button>
+    <button id="tab-admin" class="tab" role="tab" type="button" aria-selected="false" hidden></button>
+  </div>
+
+  <div id="tabQuote"></div>
+
+  <div class="actions"><button id="addBtn" class="btn primary" type="button"></button></div>
+
+  <form id="reqForm" class="panel" hidden novalidate>
+    <h2 data-t="reqTitle"></h2>
+    <div class="fields">
+      <div class="field"><label for="rf-group" data-t="bloodGroup"></label><select id="rf-group"></select></div>
+      <div class="field"><label for="rf-bags" data-t="bags"></label><input id="rf-bags" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
+      <div class="field"><label for="rf-urgency" data-t="when"></label><select id="rf-urgency"></select></div>
+      <div class="field"><label for="rf-needby" data-t="rNeedBy"></label><input id="rf-needby" type="date"></div>
+      <div class="field"><label for="rf-district" data-t="district"></label><select id="rf-district"></select></div>
+      <div class="field" id="rf-upz-wrap" hidden><label for="rf-upazila" data-t="upazila"></label><select id="rf-upazila"></select></div>
+      <div class="field wide" id="rf-hsel-wrap" hidden><label for="rf-hsel" data-t="hospital"></label><select id="rf-hsel"></select><p class="hint" id="rf-hinfo"></p></div>
+      <div class="field wide" id="rf-htext-wrap"><label for="rf-hospital" data-t="hospital"></label><input id="rf-hospital" type="text" autocomplete="off"></div>
+      <div class="field wide"><label for="rf-detail" data-t="rDetail"></label><input id="rf-detail" type="text" autocomplete="off"></div>
+      <div class="field"><label for="rf-area" data-t="areaOpt"></label><input id="rf-area" type="text" autocomplete="off"></div>
+      <div class="field"><label for="rf-patient" data-t="rPatient"></label><input id="rf-patient" type="text" autocomplete="off"></div>
+      <div class="field"><label for="rf-name" data-t="contactName"></label><input id="rf-name" type="text" autocomplete="name"></div>
+      <div class="field"><label for="rf-phone" data-t="phone"></label><input id="rf-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+      <div class="field wide"><label for="rf-note" data-t="noteOpt"></label><textarea id="rf-note"></textarea></div>
+    </div>
+    <p class="hint" data-t="reqHint"></p>
+    <p class="hint" data-t="noSale"></p>
+    <p id="rf-err" class="err" role="alert"></p>
+    <div class="row-end">
+      <button class="btn primary" type="submit" id="rf-submit" data-t="post"></button>
+      <button class="btn" type="button" id="rf-cancel" data-t="cancel"></button>
+    </div>
+  </form>
+
+  <form id="donForm" class="panel" hidden novalidate>
+    <h2 id="df-title" data-t="donTitle"></h2>
+    <div class="fields">
+      <div class="field"><label for="df-name" data-t="yourName"></label><input id="df-name" type="text" autocomplete="name"></div>
+      <div class="field"><label for="df-age" data-t="yourAge"></label><input id="df-age" type="number" min="1" max="99" inputmode="numeric"></div>
+      <div class="field"><label for="df-gender" data-t="gender"></label><select id="df-gender"></select></div>
+      <div class="field"><label for="df-group" data-t="bloodGroup"></label><select id="df-group"></select></div>
+      <div class="field"><label for="df-district" data-t="district"></label><select id="df-district"></select></div>
+      <div class="field" id="df-upz-wrap" hidden><label for="df-upazila" data-t="upazila"></label><select id="df-upazila"></select></div>
+      <div class="field"><label for="df-area" data-t="areaName"></label><input id="df-area" type="text" autocomplete="off"></div>
+      <div class="field"><label for="df-phone" data-t="phone"></label><input id="df-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+      <div class="field"><label for="df-last" data-t="lastDate"></label><input id="df-last" type="date"></div>
+      <div class="field"><label for="df-count" data-t="timesGiven"></label><input id="df-count" type="number" min="0" max="200" value="0" inputmode="numeric"></div>
+      <div class="field wide"><label for="df-note" data-t="noteOpt2"></label><textarea id="df-note"></textarea></div>
+    </div>
+    <p class="hint" data-t="donHint"></p>
+    <label class="check"><input type="checkbox" id="df-consent"> <span data-t="consentList"></span></label>
+    <label class="check"><input type="checkbox" id="df-share"> <span data-t="consentShare"></span></label>
+    <p id="df-err" class="err" role="alert"></p>
+    <div class="row-end">
+      <button class="btn primary" type="submit" id="df-submit" data-t="join"></button>
+      <button class="btn" type="button" id="df-cancel" data-t="cancel"></button>
+    </div>
+  </form>
+
+  <form id="campForm" class="panel" hidden novalidate>
+    <h2 data-t="campTitle"></h2>
+    <div class="fields">
+      <div class="field wide"><label for="cf-title" data-t="campName"></label><input id="cf-title" type="text" autocomplete="off"></div>
+      <div class="field"><label for="cf-date" data-t="date"></label><input id="cf-date" type="date"></div>
+      <div class="field"><label for="cf-time" data-t="timeOpt"></label><input id="cf-time" type="text" autocomplete="off"></div>
+      <div class="field"><label for="cf-district" data-t="district"></label><select id="cf-district"></select></div>
+      <div class="field"><label for="cf-place" data-t="place"></label><input id="cf-place" type="text" autocomplete="off"></div>
+      <div class="field"><label for="cf-org" data-t="organizer"></label><input id="cf-org" type="text" autocomplete="off"></div>
+      <div class="field"><label for="cf-phone" data-t="phoneOpt"></label><input id="cf-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+      <div class="field wide"><label for="cf-note" data-t="noteOpt"></label><textarea id="cf-note"></textarea></div>
+    </div>
+    <p id="cf-err" class="err" role="alert"></p>
+    <div class="row-end">
+      <button class="btn primary" type="submit" id="cf-submit" data-t="post"></button>
+      <button class="btn" type="button" id="cf-cancel" data-t="cancel"></button>
+    </div>
+  </form>
+
+  <form id="hospForm" class="panel" hidden novalidate>
+    <h2 data-t="hospTitle"></h2>
+    <div class="fields">
+      <div class="field wide"><label for="hf-name" data-t="hospName"></label><input id="hf-name" type="text" autocomplete="off"></div>
+      <div class="field wide"><label for="hf-namebn" data-t="nameBn"></label><input id="hf-namebn" type="text" autocomplete="off"></div>
+      <div class="field"><label for="hf-district" data-t="district"></label><select id="hf-district"></select></div>
+      <div class="field" id="hf-upz-wrap" hidden><label for="hf-upazila" data-t="upazila"></label><select id="hf-upazila"></select></div>
+      <div class="field"><label for="hf-kind" data-t="kind"></label><select id="hf-kind"></select></div>
+      <div class="field"><label for="hf-sector" data-t="sector"></label><select id="hf-sector"></select></div>
+      <div class="field"><label for="hf-address" data-t="address"></label><input id="hf-address" type="text" autocomplete="off"></div>
+      <div class="field"><label for="hf-phone" data-t="phoneOptVerified"></label><input id="hf-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="01XXXXXXXXX"></div>
+      <div class="field wide"><label for="hf-map" data-t="mapLinkOpt"></label><input id="hf-map" type="url" inputmode="url" autocomplete="off" placeholder="https://maps.app.goo.gl/..."></div>
+      <div class="field wide"><label for="hf-note" data-t="noteOpt"></label><textarea id="hf-note"></textarea></div>
+    </div>
+    <p class="hint" data-t="hospVerifyHint"></p>
+    <p id="hf-err" class="err" role="alert"></p>
+    <div class="row-end">
+      <button class="btn primary" type="submit" id="hf-submit" data-t="post"></button>
+      <button class="btn" type="button" id="hf-cancel" data-t="cancel"></button>
+    </div>
+  </form>
+
+  <form id="volForm" class="panel" hidden novalidate>
+    <h2 id="vf-title" data-t="volTitle"></h2>
+    <div class="fields">
+      <div class="field"><label for="vf-name" data-t="yourName"></label><input id="vf-name" type="text" autocomplete="name"></div>
+      <div class="field"><label for="vf-role" data-t="helpType"></label><select id="vf-role"></select></div>
+      <div class="field"><label for="vf-district" data-t="district"></label><select id="vf-district"></select></div>
+      <div class="field" id="vf-upz-wrap" hidden><label for="vf-upazila" data-t="upazila"></label><select id="vf-upazila"></select></div>
+      <div class="field"><label for="vf-area" data-t="areaOpt"></label><input id="vf-area" type="text" autocomplete="off"></div>
+      <div class="field"><label for="vf-phone" data-t="phone"></label><input id="vf-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+      <div class="field wide"><label for="vf-note" data-t="noteOpt2"></label><textarea id="vf-note"></textarea></div>
+    </div>
+    <p class="hint" data-t="volHint"></p>
+    <label class="check"><input type="checkbox" id="vf-active" checked> <span data-t="volActiveChk"></span></label>
+    <label class="check"><input type="checkbox" id="vf-consent"> <span data-t="consentVol"></span></label>
+    <p id="vf-err" class="err" role="alert"></p>
+    <div class="row-end">
+      <button class="btn primary" type="submit" id="vf-submit" data-t="join"></button>
+      <button class="btn" type="button" id="vf-cancel" data-t="cancel"></button>
+    </div>
+  </form>
+
+  <form id="regForm" class="panel" hidden novalidate>
+    <h2 data-t="regTitle"></h2>
+    <p class="hint" id="rg-camp"></p>
+    <div class="fields">
+      <div class="field"><label for="rg-name" data-t="yourName"></label><input id="rg-name" type="text" autocomplete="name"></div>
+      <div class="field"><label for="rg-group" data-t="bloodGroupOpt"></label><select id="rg-group"></select></div>
+    </div>
+    <p class="hint" data-t="regHint"></p>
+    <p id="rg-err" class="err" role="alert"></p>
+    <div class="row-end">
+      <button class="btn primary" type="submit" id="rg-submit" data-t="regSend"></button>
+      <button class="btn" type="button" id="rg-cancel" data-t="cancel"></button>
+    </div>
+  </form>
+
+  <form id="areaForm" class="panel" hidden novalidate>
+    <h2 data-t="areaTitle"></h2>
+    <div class="fields">
+      <div class="field"><label for="af-district" data-t="district"></label><select id="af-district"></select></div>
+      <div class="field" id="af-upz-wrap" hidden><label for="af-upazila" data-t="upazila"></label><select id="af-upazila"></select></div>
+    </div>
+    <p class="hint" data-t="areaHint"></p>
+    <p id="af-err" class="err" role="alert"></p>
+    <div class="row-end">
+      <button class="btn primary" type="submit" id="af-submit" data-t="save"></button>
+      <button class="btn" type="button" id="af-clear" data-t="areaClear"></button>
+      <button class="btn" type="button" id="af-cancel" data-t="cancel"></button>
+    </div>
+  </form>
+
+  <section id="filters" class="filters">
+    <div id="chips" class="chips"></div>
+    <label class="check" id="compatWrap" hidden><input type="checkbox" id="compat" checked> <span data-t="compat"></span></label>
+    <label class="check" id="oldWrap" hidden><input type="checkbox" id="showOld"> <span data-t="showOld"></span></label>
+    <label class="check" id="mineWrap" hidden><input type="checkbox" id="onlyMine"> <span data-t="onlyMine"></span></label>
+    <label class="check" id="availWrap" hidden><input type="checkbox" id="onlyAvail"> <span data-t="onlyAvail"></span></label>
+    <div class="filterrow">
+      <div class="field"><select id="fdiv" data-al="division"></select></div>
+      <div class="field"><select id="fdist" data-al="district"></select></div>
+      <div class="field" id="fupz-wrap" hidden><select id="fupz" data-al="upazila"></select></div>
+      <div class="field" id="fkind-wrap" hidden><select id="fkind" data-al="kind"></select></div>
+      <div class="field"><input id="q" type="search" data-ph="searchPh" data-al="searchPh"></div>
+    </div>
+    <div class="actions" id="nearRow" hidden>
+      <button id="nearBtn" class="btn small" type="button" aria-pressed="false"></button>
+      <button id="areaEdit" class="btn small" type="button" hidden data-t="areaChange"></button>
+    </div>
+  </section>
+
+  <p id="banner" class="banner" hidden></p>
+  <p id="toast" class="toast" role="status" hidden></p>
+  <p id="status" class="status" aria-live="polite"></p>
+  <div id="homeBox" class="home" hidden></div>
+  <div id="list" class="list"></div>
+  <div id="adminBox" class="info" hidden></div>
+  <div id="infoBox" class="info" hidden></div>
+
+  <p class="foot" data-t="foot"></p>
+  <footer id="siteFoot" class="sitefoot"></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-shim.js"></script>
+<script>
+
+(function () {
+  "use strict";
+  var GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+  var COMPAT = {
+    "A+": ["A+", "A-", "O+", "O-"], "A-": ["A-", "O-"],
+    "B+": ["B+", "B-", "O+", "O-"], "B-": ["B-", "O-"],
+    "AB+": GROUPS.slice(), "AB-": ["A-", "B-", "AB-", "O-"],
+    "O+": ["O+", "O-"], "O-": ["O-"]
+  };
+  // Bangladesh: divisions and districts. Stored value is the English name.
+  var DIVS = [
+    { bn: "ঢাকা বিভাগ", en: "Dhaka Division", d: [["Dhaka","ঢাকা"],["Gazipur","গাজীপুর"],["Narayanganj","নারায়ণগঞ্জ"],["Narsingdi","নরসিংদী"],["Manikganj","মানিকগঞ্জ"],["Munshiganj","মুন্সীগঞ্জ"],["Tangail","টাঙ্গাইল"],["Kishoreganj","কিশোরগঞ্জ"],["Faridpur","ফরিদপুর"],["Rajbari","রাজবাড়ী"],["Gopalganj","গোপালগঞ্জ"],["Madaripur","মাদারীপুর"],["Shariatpur","শরীয়তপুর"]] },
+    { bn: "চট্টগ্রাম বিভাগ", en: "Chattogram Division", d: [["Chattogram","চট্টগ্রাম"],["Cox's Bazar","কক্সবাজার"],["Cumilla","কুমিল্লা"],["Feni","ফেনী"],["Noakhali","নোয়াখালী"],["Lakshmipur","লক্ষ্মীপুর"],["Chandpur","চাঁদপুর"],["Brahmanbaria","ব্রাহ্মণবাড়িয়া"],["Rangamati","রাঙামাটি"],["Bandarban","বান্দরবান"],["Khagrachhari","খাগড়াছড়ি"]] },
+    { bn: "রাজশাহী বিভাগ", en: "Rajshahi Division", d: [["Rajshahi","রাজশাহী"],["Bogura","বগুড়া"],["Joypurhat","জয়পুরহাট"],["Naogaon","নওগাঁ"],["Natore","নাটোর"],["Chapainawabganj","চাঁপাইনবাবগঞ্জ"],["Pabna","পাবনা"],["Sirajganj","সিরাজগঞ্জ"]] },
+    { bn: "খুলনা বিভাগ", en: "Khulna Division", d: [["Khulna","খুলনা"],["Bagerhat","বাগেরহাট"],["Satkhira","সাতক্ষীরা"],["Jashore","যশোর"],["Narail","নড়াইল"],["Magura","মাগুরা"],["Jhenaidah","ঝিনাইদহ"],["Kushtia","কুষ্টিয়া"],["Chuadanga","চুয়াডাঙ্গা"],["Meherpur","মেহেরপুর"]] },
+    { bn: "বরিশাল বিভাগ", en: "Barishal Division", d: [["Barishal","বরিশাল"],["Patuakhali","পটুয়াখালী"],["Bhola","ভোলা"],["Pirojpur","পিরোজপুর"],["Jhalokati","ঝালকাঠি"],["Barguna","বরগুনা"]] },
+    { bn: "সিলেট বিভাগ", en: "Sylhet Division", d: [["Sylhet","সিলেট"],["Moulvibazar","মৌলভীবাজার"],["Habiganj","হবিগঞ্জ"],["Sunamganj","সুনামগঞ্জ"]] },
+    { bn: "রংপুর বিভাগ", en: "Rangpur Division", d: [["Rangpur","রংপুর"],["Dinajpur","দিনাজপুর"],["Gaibandha","গাইবান্ধা"],["Kurigram","কুড়িগ্রাম"],["Lalmonirhat","লালমনিরহাট"],["Nilphamari","নীলফামারী"],["Panchagarh","পঞ্চগড়"],["Thakurgaon","ঠাকুরগাঁও"]] },
+    { bn: "ময়মনসিংহ বিভাগ", en: "Mymensingh Division", d: [["Mymensingh","ময়মনসিংহ"],["Jamalpur","জামালপুর"],["Sherpur","শেরপুর"],["Netrokona","নেত্রকোণা"]] }
+  ];
+  var DIST_BN = {};
+  DIVS.forEach(function (dv) { dv.d.forEach(function (x) { DIST_BN[x[0]] = x[1]; }); });
+
+  var UPZ = {
+    "Lakshmipur": [["Lakshmipur Sadar", "লক্ষ্মীপুর সদর"], ["Raipur", "রায়পুর"], ["Ramganj", "রামগঞ্জ"], ["Ramgati", "রামগতি"], ["Kamalnagar", "কমলনগর"]]
+  };
+  var REQ = {"cdDue": "পরবর্তী রক্তদানের সময় হয়েছে — চিকিৎসকের স্বাস্থ্য পরীক্ষা সাপেক্ষে।", "welcome": "স্বাগতম রক্ত বন্ধুতে", "tag": "মানুষের প্রয়োজনে মানুষ, রক্তের বন্ধনে সবাই আপন।", "slogan": "রক্ত দিন, জীবন বাঁচান — মানবতার পাশে দাঁড়ান।", "motTitle": "আপনিও হতে পারেন একজন জীবনরক্ষাকারী", "motBody": "আপনার স্বেচ্ছায় রক্তদান অন্য একজন মানুষের জীবনে আশার আলো জ্বালাতে পারে। আসুন, রক্তের অভাবে কোনো মানুষ যেন অসহায় না থাকে, সেই লক্ষ্যে একসঙ্গে কাজ করি।", "motBtn": "রক্তদাতা হিসেবে নিবন্ধন করুন", "ft1": "রক্ত বন্ধু — মানবতার সেবায়, মানুষের পাশে।", "ft2": "একটি সুন্দর পৃথিবীর স্বপ্ন দেখি, যেখানে রক্তের অভাবে কোনো মানুষ অসহায় থাকবে না।", "ft3": "রক্ত দিন, জীবন বাঁচান। ❤️"};
+  var QUOTES = [{"e": "🩸", "bn": "রক্ত দিন, জীবন বাঁচান। আপনার এক ফোঁটা রক্ত হতে পারে কারও নতুন জীবনের আশা।", "en": "Give blood, save a life. One drop of your blood can be someone's hope for a new life."}, {"e": "❤️", "bn": "রক্তের কোনো ধর্ম নেই, কোনো বর্ণ নেই; রক্তের বন্ধনেই গড়ে উঠুক মানবতার পৃথিবী।", "en": "Blood has no religion and no colour; let a world of humanity grow from the bond of blood."}, {"e": "🌸", "bn": "আপনার একটু সহযোগিতা, কারও পরিবারের মুখে ফিরিয়ে দিতে পারে হাসি।", "en": "A little help from you can bring the smile back to someone's family."}, {"e": "🩸", "bn": "রক্তদান শুধু একটি দান নয়, এটি মানবতার প্রতি ভালোবাসার প্রকাশ।", "en": "Giving blood is not just a donation. It is an expression of love for humanity."}, {"e": "🤝", "bn": "মানুষ মানুষের জন্য, জীবন জীবনের জন্য। বিপদে মানুষের পাশে দাঁড়ান।", "en": "People are for people, lives are for lives. Stand by others in their hour of need."}, {"e": "❤️", "bn": "আজ আপনার দেওয়া রক্ত, আগামীকাল কারও বেঁচে থাকার গল্প হতে পারে।", "en": "The blood you give today can become someone's story of survival tomorrow."}, {"e": "🌍", "bn": "আসুন, রক্তের অভাবে যেন কোনো প্রাণ ঝরে না যায়।", "en": "Let us make sure no life is lost for want of blood."}, {"e": "🕊️", "bn": "রক্তের সম্পর্ক না থাকলেও মানবতার সম্পর্কে আমরা সবাই আপনজন।", "en": "Even without blood ties, through humanity we are all family."}, {"e": "🩸", "bn": "আপনার রক্ত, অন্যের জীবন। রক্তদানে এগিয়ে আসুন।", "en": "Your blood, another's life. Come forward and donate."}, {"e": "❤️", "bn": "পৃথিবীতে সবচেয়ে সুন্দর উপহার হলো একজন মানুষের জীবন বাঁচাতে সাহায্য করা।", "en": "The most beautiful gift in the world is helping to save a human life."}, {"e": "🌹", "bn": "নিজে রক্তদাতা হোন, অন্যকেও রক্তদানে উৎসাহিত করুন।", "en": "Become a donor yourself, and inspire others to donate too."}, {"e": "🤲", "bn": "মানবতার ডাকে সাড়া দিন, রক্ত দিয়ে জীবন বাঁচাতে এগিয়ে আসুন।", "en": "Answer the call of humanity; come forward and save lives by giving blood."}];
+  var SOURCES = [{"bn": "ডব্লিউএইচও: কারা রক্ত দিতে পারেন (WHO)", "en": "WHO: Who can give blood", "url": "https://www.who.int/campaigns/world-blood-donor-day/who-can-give-blood"}, {"bn": "প্রথম আলো: রক্তদানের নিয়ম", "en": "Prothom Alo: rules of blood donation", "url": "https://www.prothomalo.com/lifestyle/health/khsamqr1co"}, {"bn": "বাংলাদেশ স্পেশালাইজড হাসপাতাল ব্লাড ব্যাংক: রক্তদাতার শর্ত", "en": "Bangladesh Specialized Hospital blood bank: donor conditions", "url": "https://www.bdspecializedhospital.com/department/bshl-blood-bank"}];
+  var S = {
+    bn: {
+      appName: "রক্ত বন্ধু",
+      sub: "যাঁর রক্ত দরকার আর যিনি রক্ত দিতে পারেন, দুজন এক জায়গায়।",
+      tReq: "রক্ত লাগবে", tDon: "রক্তদাতা", tCamp: "ক্যাম্প", tInfo: "তথ্য",
+      addReq: "+ রক্ত চাই", addDon: "+ দাতা হিসেবে যোগ দিন", addCamp: "+ ক্যাম্পের খবর দিন",
+      reqTitle: "রক্তের অনুরোধ", donTitle: "রক্তদাতা হিসেবে যোগ দিন", campTitle: "রক্তদান ক্যাম্পের খবর",
+      bloodGroup: "রক্তের গ্রুপ", bags: "কত ব্যাগ লাগবে", when: "কখন লাগবে",
+      urgent: "জরুরি, এখনই", today: "আজই", soon: "কয়েক দিনের মধ্যে",
+      urgentPill: "জরুরি, এখনই", todayPill: "আজই লাগবে", soonPill: "কয়েক দিনের মধ্যে",
+      hospital: "হাসপাতালের নাম", district: "জেলা", areaOpt: "উপজেলা বা এলাকা (ঐচ্ছিক)",
+      contactName: "যোগাযোগকারীর নাম", yourName: "আপনার নাম", phone: "ফোন নম্বর", phoneOpt: "ফোন নম্বর (ঐচ্ছিক)",
+      noteOpt: "অন্য কিছু জানানোর থাকলে (ঐচ্ছিক)", noteOpt2: "অন্য কিছু (ঐচ্ছিক)",
+      lastDate: "শেষ কবে রক্ত দিয়েছেন (জানা থাকলে)", timesGiven: "এ পর্যন্ত কতবার রক্ত দিয়েছেন",
+      campName: "ক্যাম্পের নাম", date: "তারিখ", timeOpt: "সময় (ঐচ্ছিক, যেমন সকাল ১০টা থেকে)",
+      place: "স্থান", organizer: "আয়োজক",
+      reqHint: "এই পেজ যাঁদের সাথে শেয়ার করা হয়েছে, তাঁরা “নম্বর দেখুন” চাপলে আপনার ফোন নম্বর দেখতে পাবেন। রোগীর পুরো নাম দেওয়ার দরকার নেই।",
+      donHint: "সাধারণত দুইবার রক্ত দেওয়ার মধ্যে অন্তত ৪ মাস ফাঁক রাখা হয়। শেষ দানের তারিখ দিলে পেজ নিজেই হিসাব করে দেখাবে।",
+      post: "পোস্ট করুন", join: "যোগ করুন", cancel: "বাতিল", choose: "বাছুন", all: "সব", allDistricts: "সব জেলা",
+      compat: "যে গ্রুপ থেকে রক্ত নেওয়া যায় সেগুলোও দেখান",
+      showOld: "৭ দিনের পুরনো অনুরোধও দেখান",
+      searchPh: "এলাকা, হাসপাতাল বা ক্যাম্পের নাম লিখে খুঁজুন",
+      foot: "রক্ত দেওয়ার আগে নিজের শরীর সুস্থ আছে কি না দেখে নিন এবং হাসপাতালের নিয়ম জেনে নিন। রক্ত কেনাবেচা নিষিদ্ধ।",
+      adminOn: "প্রশাসক মোড", onlyFlag: "শুধু রিপোর্ট করা পোস্ট দেখান", flagged: "{n}টি পোস্টে রিপোর্ট আছে",
+      noWrite: "আপনি শুধু তালিকা দেখতে পারবেন। পোস্ট করতে হলে পেজের মালিকের কাছে কন্ট্রিবিউটর অ্যাক্সেস চান।",
+      noDb: "এই ভিউতে ডেটা সংরক্ষণ চালু নেই, তাই তালিকা দেখা বা পোস্ট করা যাচ্ছে না।",
+      loading: "তালিকা লোড হচ্ছে…", slow: "তালিকা আনতে একটু সময় লাগছে। ইন্টারনেট ঠিক আছে কি না দেখুন।",
+      cReq: "{n}টি অনুরোধ", cDon: "{n} জন দাতা, মোট {m} বার রক্তদান", cCamp: "{n}টি ক্যাম্প",
+      emptyReqT: "এখনও কোনো অনুরোধ নেই", emptyReqB: "কারও রক্ত লাগলে ওপরের “রক্ত চাই” বোতাম চাপুন।",
+      emptyDonT: "এখনও কোনো দাতা নেই", emptyDonB: "রক্ত দিতে চাইলে ওপরের “দাতা হিসেবে যোগ দিন” বোতাম চাপুন।",
+      emptyCampT: "এখন কোনো ক্যাম্পের খবর নেই", emptyCampB: "আপনি কোনো ক্যাম্পের কথা জানলে ওপরের বোতাম চাপুন।",
+      emptyFiltT: "এই খোঁজে কিছু মেলেনি", emptyFiltB: "অন্য গ্রুপ, জেলা বা নাম দিয়ে আবার খুঁজুন।",
+      done: "সম্পন্ন", markDone: "রক্ত পেয়েছি, সম্পন্ন", reopen: "আবার চালু করুন",
+      bagPill: "{n} ব্যাগ", showNum: "নম্বর দেখুন", copy: "কপি", copied: "কপি হয়েছে", picked: "নম্বর বাছা হয়েছে", copyFail: "কপি হয়নি", call: "কল করুন",
+      del: "মুছুন", sure: "নিশ্চিত? আবার চাপুন",
+      report: "ভুল বা ভুয়া? রিপোর্ট", reported: "আপনি রিপোর্ট করেছেন", reportN: "রিপোর্ট: {n}", clearReports: "রিপোর্ট সরান",
+      shareLabel: "ছড়িয়ে দিন:", shareWa: "হোয়াটসঅ্যাপ", shareFb: "ফেসবুক", shareCopy: "লেখা কপি",
+      shareText: "রক্ত লাগবে: {g}\nহাসপাতাল: {h}\nজেলা: {d}\nপরিমাণ: {b} ব্যাগ\nযোগাযোগ: {name} {phone}\n{url}",
+      ready: "দিতে প্রস্তুত", wait: "আরও {n} দিন পর দিতে পারবেন",
+      lastPill: "শেষ দান: {d}", countPill: "{n} বার রক্ত দিয়েছেন", gaveToday: "আজ রক্ত দিলাম",
+      remind: "{name}, আপনার শেষ রক্তদানের পর ৪ মাস পার হয়েছে। আপনি এখন আবার রক্ত দিতে পারবেন।",
+      today2: "আজ", over: "শেষ হয়েছে", by: "আয়োজক: {o}",
+      ago0: "এইমাত্র", agoM: "{n} মিনিট আগে", agoH: "{n} ঘণ্টা আগে", agoD: "{n} দিন আগে",
+      groupLabel: "রক্তের গ্রুপ",
+      eGroup: "রক্তের গ্রুপ বাছুন।", eHosp: "হাসপাতালের নাম লিখুন।", eDist: "জেলা বাছুন।", eCName: "যোগাযোগকারীর নাম লিখুন।",
+      ePhone: "সঠিক ফোন নম্বর লিখুন, যেমন 01712345678।", eYName: "আপনার নাম লিখুন।", eTitle: "ক্যাম্পের নাম লিখুন।",
+      eDate: "ক্যাম্পের তারিখ বাছুন।", ePlace: "ক্যাম্পের স্থান লিখুন।", eNoSave: "এখন সংরক্ষণ করা যাচ্ছে না।",
+      okReq: "অনুরোধ পোস্ট হয়েছে।", okDon: "আপনি দাতার তালিকায় যোগ হয়েছেন। ধন্যবাদ।", okCamp: "ক্যাম্পের খবর পোস্ট হয়েছে।", okGave: "ধন্যবাদ! আপনার রক্তদান লিখে রাখা হলো।",
+      wErrPerm: "এই কাজ করার অনুমতি আপনার নেই। পেজের মালিকের কাছে কন্ট্রিবিউটর অ্যাক্সেস চান।",
+      wErrQuota: "জায়গা ভরে গেছে। পুরনো কিছু পোস্ট মুছে আবার চেষ্টা করুন।",
+      wErrGen: "সংরক্ষণ করা যায়নি। একটু পরে আবার চেষ্টা করুন।",
+      iElig: "কারা রক্ত দিতে পারেন",
+      elig: ["বয়স ১৮ থেকে ৬০ বছরের মধ্যে", "ওজন কমপক্ষে ৫০ কেজি", "শরীর সুস্থ, জ্বর বা সর্দি-কাশি নেই", "আগের রক্তদানের পর অন্তত ৪ মাস পার হয়েছে", "হিমোগ্লোবিন যথেষ্ট আছে (ব্লাড ব্যাংক পরীক্ষা করে জানায়)"],
+      iNo: "কখন রক্ত দেওয়া ঠিক নয়",
+      no: ["জ্বর, সংক্রমণ বা অসুস্থতা থাকলে", "গর্ভবতী বা বুকের দুধ খাওয়ান এমন মা", "হেপাটাইটিস বি বা সি, এইচআইভি বা সম্প্রতি ম্যালেরিয়া হলে", "সম্প্রতি অস্ত্রোপচার, ট্যাটু বা দাঁত তোলা হলে ডাক্তারকে জিজ্ঞেস করুন", "নিয়মিত ওষুধ খেলে ডাক্তারকে জিজ্ঞেস করুন"],
+      iTips: "রক্ত দেওয়ার আগে ও পরে",
+      tips: ["রক্ত দেওয়ার আগে পেট ভরে খান আর পানি পান করুন", "আগের রাতে ভালো ঘুমান", "দেওয়ার পর ১০ থেকে ১৫ মিনিট বিশ্রাম নিন, তারপর পানি বা জুস খান", "সেদিন ভারী কাজ বা ব্যায়াম এড়িয়ে চলুন"],
+      iCompat: "কোন গ্রুপের রোগী কোন গ্রুপ থেকে রক্ত নিতে পারেন",
+      thPatient: "রোগীর গ্রুপ", thFrom: "যে গ্রুপ থেকে নেওয়া যায়",
+      iNote: "এগুলো সাধারণ নিয়ম। ব্লাড ব্যাংক বা ডাক্তারের কথাই চূড়ান্ত।",
+      tHosp: "হাসপাতাল", tVol: "স্বেচ্ছাসেবক",
+      addHosp: "+ হাসপাতাল যোগ করুন", addVol: "+ স্বেচ্ছাসেবক হিসেবে যোগ দিন",
+      hospTitle: "হাসপাতাল বা ব্লাড ব্যাংক", hospName: "নাম", address: "ঠিকানা",
+      volTitle: "স্বেচ্ছাসেবক নিবন্ধন", helpType: "কীভাবে সাহায্য করতে চান",
+      role_find: "রক্তদাতা খুঁজে দিতে", role_camp: "রক্তদান ক্যাম্প আয়োজনে", role_transport: "রোগী বা দাতাকে হাসপাতালে পৌঁছে দিতে", role_other: "অন্য কাজে",
+      hBadge: "H", vBadge: "স্বে",
+      consentShow: "আমি জানি আমার নাম, রক্তের গ্রুপ ও এলাকা সবাই দেখতে পাবে, আর কেউ “নম্বর দেখুন” চাপলে আমার ফোন নম্বরও দেখতে পাবে। এতে আমার সম্মতি আছে।",
+      noSale: "রক্ত বিক্রি বা কেনাবেচা নিষিদ্ধ। ভুয়া অনুরোধ পেলে পোস্ট মুছে ফেলা হবে।",
+      eConsent: "চালিয়ে যেতে সম্মতির টিক দিন।", eHName: "নাম লিখুন।", eAddr: "ঠিকানা লিখুন।", eRole: "সাহায্যের ধরন বাছুন।",
+      okHosp: "হাসপাতাল যোগ হয়েছে।", okVol: "আপনি স্বেচ্ছাসেবক হিসেবে যোগ হয়েছেন। ধন্যবাদ।",
+      cHosp: "{n}টি হাসপাতাল", cVol: "{n} জন স্বেচ্ছাসেবক",
+      emptyHospT: "এখনও কোনো হাসপাতাল যোগ হয়নি", emptyHospB: "প্রশাসক হাসপাতালের তালিকা যোগ করবেন।",
+      emptyVolT: "এখনও কোনো স্বেচ্ছাসেবক নেই", emptyVolB: "সাহায্য করতে চাইলে ওপরের বোতাম চাপুন।",
+      pendingPill: "অপেক্ষায়", accepted: "দাতা পাওয়া গেছে", markAccepted: "দাতা পাওয়া গেছে",
+      unavail: "এখন দিতে পারবেন না", setAvail: "আমি এখন দিতে পারি", setUnavail: "এখন দিতে পারব না", onlyAvail: "শুধু যাঁরা এখন দিতে পারবেন",
+      stDonors: "মোট দাতা", stActive: "দিতে প্রস্তুত দাতা", stReq: "মোট অনুরোধ", stPending: "অপেক্ষায়", stAccepted: "দাতা পাওয়া গেছে", stDone: "সম্পন্ন", stUrgent: "জরুরি অনুরোধ", stCamps: "ক্যাম্প", stVol: "স্বেচ্ছাসেবক", stHosp: "হাসপাতাল",
+      iAbout: "এই পেজ সম্পর্কে",
+      aboutP: ["এটি স্বেচ্ছাসেবকদের চালানো একটি পরীক্ষামূলক রক্তদান পেজ। এখানে রক্ত লাগলে অনুরোধ দেওয়া যায়, আর রক্ত দিতে চাইলে দাতা হিসেবে যোগ হওয়া যায়।", "এটি হাসপাতাল বা জরুরি চিকিৎসাসেবার বিকল্প নয়। জরুরি অবস্থায় আগে হাসপাতালে যান বা ৯৯৯ নম্বরে ফোন করুন।"],
+      iPriv: "গোপনীয়তা নীতি",
+      privP: ["আমরা যা রাখি: নাম, রক্তের গ্রুপ, জেলা, এলাকা, ফোন নম্বর আর শেষ রক্তদানের তারিখ, যা আপনি নিজে ফর্মে দেন।", "কে দেখতে পারে: এই পেজ যাঁদের সাথে শেয়ার করা হয়েছে। নাম, গ্রুপ ও এলাকা তাঁরা দেখতে পান। ফোন নম্বর দেখা যায় কেউ “নম্বর দেখুন” চাপলে।", "আমরা আপনার অবস্থান (লোকেশন) সংগ্রহ করি না।", "আপনি নিজের পোস্ট যেকোনো সময় মুছে ফেলতে পারেন।"],
+      iTerms: "ব্যবহারের শর্ত",
+      termsP: ["রক্ত বিক্রি, কেনা বা টাকার বিনিময়ে রক্ত দেওয়া নিষিদ্ধ।", "ভুয়া রক্তের অনুরোধ দেওয়া যাবে না।", "অন্যের নাম বা পরিচয়ে নিবন্ধন করা যাবে না।", "রোগীর ব্যক্তিগত তথ্য, যেমন পুরো নাম বা অসুখের বিবরণ, পোস্টে দেওয়া যাবে না।", "কাউকে বিরক্ত করা বা স্প্যাম মেসেজ পাঠানো যাবে না।", "রক্তের গ্রুপ ও দানের যোগ্যতার তথ্য সাধারণ নির্দেশনা মাত্র। চূড়ান্ত মিল ও ক্রসম্যাচ হাসপাতাল বা ল্যাব করবে।", "নিয়ম ভাঙলে প্রশাসক পোস্ট মুছে দিতে পারেন।"],
+      upazila: "উপজেলা", allUpazilas: "সব উপজেলা", allKinds: "সব ধরন",
+      hospitalOther: "অন্য হাসপাতাল (নিজে লিখুন)", hospitalManual: "হাসপাতালের নাম লিখুন",
+      hospInfoAddr: "ঠিকানা: {a}", hospInfoPhone: "ফোন: {p}",
+      nameBn: "বাংলা নাম (ঐচ্ছিক)", kind: "ধরন", sector: "সরকারি বা বেসরকারি (ঐচ্ছিক)",
+      kind_hospital: "হাসপাতাল", kind_clinic: "ক্লিনিক", kind_diagnostic: "ডায়াগনস্টিক সেন্টার",
+      sec_none: "জানা নেই", sec_govt: "সরকারি", sec_private: "বেসরকারি",
+      verifiedPill: "তথ্য যাচাই করা", unverifiedPill: "তথ্য যাচাই বাকি",
+      markVerified: "যাচাই হয়েছে", unverify: "যাচাই তুলে নিন", edit: "সম্পাদনা", save: "সংরক্ষণ করুন", okHospSaved: "হাসপাতালের তথ্য সংরক্ষিত হয়েছে।",
+      showMap: "ম্যাপে দেখুন", eHospPick: "হাসপাতাল বাছুন বা “অন্য হাসপাতাল” বেছে নাম লিখুন।"
+    },
+    en: {
+      appName: "Blood Friend",
+      sub: "People who need blood and people who can give it, in one place.",
+      tReq: "Need blood", tDon: "Donors", tCamp: "Camps", tInfo: "Info",
+      addReq: "+ Request blood", addDon: "+ Join as a donor", addCamp: "+ Post a camp",
+      reqTitle: "Blood request", donTitle: "Join as a donor", campTitle: "Blood donation camp",
+      bloodGroup: "Blood group", bags: "Bags needed", when: "When is it needed",
+      urgent: "Urgent, right now", today: "Today", soon: "Within a few days",
+      urgentPill: "Urgent, right now", todayPill: "Needed today", soonPill: "Within a few days",
+      hospital: "Hospital name", district: "District", areaOpt: "Upazila or area (optional)",
+      contactName: "Contact person's name", yourName: "Your name", phone: "Phone number", phoneOpt: "Phone number (optional)",
+      noteOpt: "Anything else to add (optional)", noteOpt2: "Anything else (optional)",
+      lastDate: "Last time you donated (if you know)", timesGiven: "How many times you have donated",
+      campName: "Camp name", date: "Date", timeOpt: "Time (optional, e.g. from 10 am)",
+      place: "Venue", organizer: "Organizer",
+      reqHint: "Anyone this page is shared with can see your phone number after tapping “Show number”. You do not need to give the patient's full name.",
+      donHint: "Donors usually wait at least 4 months between donations. If you add your last donation date, the page works out the rest.",
+      post: "Post", join: "Join", cancel: "Cancel", choose: "Choose", all: "All", allDistricts: "All districts",
+      compat: "Also show groups that can give to this group",
+      showOld: "Also show requests older than 7 days",
+      searchPh: "Search by area, hospital or camp name",
+      foot: "Make sure you are in good health before donating, and follow the hospital's rules. Selling blood is not allowed.",
+      adminOn: "Admin mode", onlyFlag: "Show reported posts only", flagged: "{n} reported posts",
+      noWrite: "You can only view the lists. Ask the page owner for contributor access to post.",
+      noDb: "Saving is not available in this view, so lists cannot be shown or posted.",
+      loading: "Loading…", slow: "The list is taking a while. Check your internet connection.",
+      cReq: "{n} requests", cDon: "{n} donors, {m} donations in total", cCamp: "{n} camps",
+      emptyReqT: "No requests yet", emptyReqB: "If someone needs blood, tap “Request blood” above.",
+      emptyDonT: "No donors yet", emptyDonB: "If you can donate, tap “Join as a donor” above.",
+      emptyCampT: "No camps right now", emptyCampB: "If you know of a camp, tap the button above.",
+      emptyFiltT: "Nothing matches this search", emptyFiltB: "Try another group, district or name.",
+      done: "Done", markDone: "Got the blood, mark done", reopen: "Reopen",
+      bagPill: "{n} bags", showNum: "Show number", copy: "Copy", copied: "Copied", picked: "Number selected", copyFail: "Could not copy", call: "Call",
+      del: "Delete", sure: "Sure? Tap again",
+      report: "Wrong or fake? Report", reported: "You reported this", reportN: "Reports: {n}", clearReports: "Clear reports",
+      shareLabel: "Spread the word:", shareWa: "WhatsApp", shareFb: "Facebook", shareCopy: "Copy text",
+      shareText: "Blood needed: {g}\nHospital: {h}\nDistrict: {d}\nAmount: {b} bags\nContact: {name} {phone}\n{url}",
+      ready: "Ready to donate", wait: "Can donate again in {n} days",
+      lastPill: "Last donation: {d}", countPill: "Donated {n} times", gaveToday: "I donated today",
+      remind: "{name}, 4 months have passed since your last donation. You can donate again now.",
+      today2: "Today", over: "Ended", by: "Organizer: {o}",
+      ago0: "just now", agoM: "{n} min ago", agoH: "{n} h ago", agoD: "{n} d ago",
+      groupLabel: "Blood group",
+      eGroup: "Choose a blood group.", eHosp: "Enter the hospital name.", eDist: "Choose a district.", eCName: "Enter the contact person's name.",
+      ePhone: "Enter a valid phone number, like 01712345678.", eYName: "Enter your name.", eTitle: "Enter the camp name.",
+      eDate: "Choose the camp date.", ePlace: "Enter the camp venue.", eNoSave: "Cannot save right now.",
+      okReq: "Request posted.", okDon: "You are on the donor list. Thank you.", okCamp: "Camp posted.", okGave: "Thank you! Your donation has been recorded.",
+      wErrPerm: "You do not have permission to do this. Ask the page owner for contributor access.",
+      wErrQuota: "Storage is full. Delete some old posts and try again.",
+      wErrGen: "Could not save. Please try again in a moment.",
+      iElig: "Who can donate",
+      elig: ["Age 18 to 60", "Weight at least 50 kg", "In good health, no fever or cold", "At least 4 months since the last donation", "Enough hemoglobin (the blood bank checks this)"],
+      iNo: "When not to donate",
+      no: ["You have a fever, infection or are unwell", "Pregnant or breastfeeding", "Hepatitis B or C, HIV, or recent malaria", "Recent surgery, tattoo or tooth extraction: ask a doctor", "Taking regular medicine: ask a doctor"],
+      iTips: "Before and after donating",
+      tips: ["Eat well and drink water before donating", "Sleep well the night before", "Rest 10 to 15 minutes afterwards, then drink water or juice", "Avoid heavy work or exercise that day"],
+      iCompat: "Which groups a patient can receive blood from",
+      thPatient: "Patient group", thFrom: "Can receive from",
+      iNote: "These are general rules. The blood bank's or doctor's advice always comes first.",
+      tHosp: "Hospitals", tVol: "Volunteers",
+      addHosp: "+ Add hospital", addVol: "+ Join as a volunteer",
+      hospTitle: "Hospital or blood bank", hospName: "Name", address: "Address",
+      volTitle: "Volunteer registration", helpType: "How would you like to help",
+      role_find: "Finding donors", role_camp: "Organising blood camps", role_transport: "Getting patients or donors to hospital", role_other: "Something else",
+      hBadge: "H", vBadge: "V",
+      consentShow: "I understand that my name, blood group and area are visible to everyone, and that my phone number is shown when someone taps “Show number”. I agree to this.",
+      noSale: "Selling or buying blood is not allowed. Fake requests will be deleted.",
+      eConsent: "Tick the consent box to continue.", eHName: "Enter the name.", eAddr: "Enter the address.", eRole: "Choose how you would like to help.",
+      okHosp: "Hospital added.", okVol: "You are now a volunteer. Thank you.",
+      cHosp: "{n} hospitals", cVol: "{n} volunteers",
+      emptyHospT: "No hospitals added yet", emptyHospB: "The admin will add the hospital list.",
+      emptyVolT: "No volunteers yet", emptyVolB: "If you want to help, tap the button above.",
+      pendingPill: "Pending", accepted: "Donor found", markAccepted: "Donor found",
+      unavail: "Not available now", setAvail: "I'm available", setUnavail: "I'm unavailable", onlyAvail: "Only donors available now",
+      stDonors: "Donors", stActive: "Ready donors", stReq: "Requests", stPending: "Pending", stAccepted: "Donor found", stDone: "Completed", stUrgent: "Urgent requests", stCamps: "Camps", stVol: "Volunteers", stHosp: "Hospitals",
+      iAbout: "About this page",
+      aboutP: ["This is a volunteer-run test page for blood donation. You can post a request if you need blood, or join as a donor if you can give it.", "It is not a substitute for a hospital or emergency care. In an emergency, go to a hospital first or call 999."],
+      iPriv: "Privacy policy",
+      privP: ["What we keep: the name, blood group, district, area, phone number and last donation date that you enter in a form.", "Who can see it: the people this page is shared with. They can see your name, group and area. Your phone number shows when someone taps “Show number”.", "We do not collect your location.", "You can delete your own posts at any time."],
+      iTerms: "Terms of use",
+      termsP: ["Selling or buying blood, or giving blood for money, is not allowed.", "Do not post fake blood requests.", "Do not register under someone else's name or identity.", "Do not post a patient's personal details, such as their full name or illness.", "Do not harass anyone or send spam messages.", "Blood group and eligibility information is general guidance only. The hospital or lab does the final match and crossmatch.", "The admin may delete posts that break these rules."],
+      upazila: "Upazila", allUpazilas: "All upazilas", allKinds: "All types",
+      hospitalOther: "Other hospital (type it)", hospitalManual: "Type the hospital name",
+      hospInfoAddr: "Address: {a}", hospInfoPhone: "Phone: {p}",
+      nameBn: "Bangla name (optional)", kind: "Type", sector: "Government or private (optional)",
+      kind_hospital: "Hospital", kind_clinic: "Clinic", kind_diagnostic: "Diagnostic centre",
+      sec_none: "Not known", sec_govt: "Government", sec_private: "Private",
+      verifiedPill: "Details verified", unverifiedPill: "Details not yet verified",
+      markVerified: "Mark verified", unverify: "Remove verified", edit: "Edit", save: "Save", okHospSaved: "Hospital details saved.",
+      showMap: "View on map", eHospPick: "Choose a hospital, or choose “Other hospital” and type the name."
+    }
+  };
+
+  /* ===== new and changed wording =====
+     REQ holds the exact texts the owner asked for. The build copies them straight out of the plan file. */
+  Object.assign(S.bn, {
+    appName: "রক্ত বন্ধু",
+    tHome: "হোম", tAdmin: "প্রশাসক",
+    notifTitle: "বিজ্ঞপ্তি",
+    notifNote: "এই বিজ্ঞপ্তিগুলো শুধু এই পেজের ভেতরে দেখা যায়। এসএমএস বা ফোনের নোটিফিকেশন এখনও চালু নেই।",
+    notifNone: "এখন কোনো বিজ্ঞপ্তি নেই।",
+    nextQuote: "আরেকটি উক্তি",
+    searchPh: "নাম, এলাকা, হাসপাতাল বা ক্যাম্প লিখে খুঁজুন",
+    division: "বিভাগ", allDivisions: "সব বিভাগ", optional: "ঐচ্ছিক",
+
+    homeWelcome: REQ.welcome, homeTag: REQ.tag, homeSlogan: REQ.slogan,
+    goReq: "রক্ত চাই", goDon: "রক্তদাতা হিসেবে যোগ দিন", goDonList: "রক্তদাতাদের তালিকা",
+    myDonorT: "আপনার পরবর্তী রক্তদানের সময়",
+    hmTitle: "এই মুহূর্তে",
+    hmDonors: "রক্তদাতা", hmReady: "দিতে রাজি, সময় পূর্ণ", hmOpen: "খোলা অনুরোধ", hmVol: "স্বেচ্ছাসেবক", hmHosp: "হাসপাতাল",
+    hmNote: "এই সংখ্যাগুলো সরাসরি ডেটাবেস থেকে আসে এবং নিজে নিজে আপডেট হয়। এখানে শুধু এই পেজে নিবন্ধিত মানুষের হিসাব আছে।",
+    motTitle: REQ.motTitle, motBody: REQ.motBody, motBtn: REQ.motBtn,
+    ft1: REQ.ft1, ft2: REQ.ft2, ft3: REQ.ft3,
+
+    cdNever: "এখনও রক্ত দেওয়া হয়নি",
+    cdNeverNote: "নিজের দেওয়া তথ্য অনুযায়ী আগে কখনো রক্ত দেওয়া হয়নি, তাই অপেক্ষার সময় দেখানো হচ্ছে না। প্রথমবার দেওয়ার আগে ব্লাড ব্যাংক স্বাস্থ্য পরীক্ষা করবে।",
+    cdNeverPill: "প্রথমবারের দাতা",
+    cdLast: "শেষ রক্তদান: {d}",
+    cdNext: "পরবর্তী সম্ভাব্য তারিখ: {d}",
+    cdLeft: "আর {n} দিন বাকি",
+    cdGap: "দুই বার রক্ত দেওয়ার মধ্যে বিরতি ধরা হয়েছে {n} মাস (পুরুষের জন্য ৪ মাস, নারী ও অন্যদের জন্য ৬ মাস)।",
+    cdDue: REQ.cdDue,
+    cdNote: "এটি শুধু সময় গোনা। সময় পূর্ণ হলেই রক্ত দেওয়ার অনুমতি পাওয়া যায় না। বয়স, স্বাস্থ্য, হিমোগ্লোবিন ও ব্লাড ব্যাংকের নিয়ম দেখে চিকিৎসক বা ব্লাড ব্যাংক চূড়ান্ত সিদ্ধান্ত নেবেন।",
+    cdBar: "পরবর্তী রক্তদানের সময়ের অগ্রগতি",
+    cdRest: "আরও {n} দিন অপেক্ষা",
+    cdReady: "দিতে রাজি",
+    remind: "{name}, " + REQ.cdDue,
+    donHint: "দুই বার রক্ত দেওয়ার মধ্যে সাধারণত পুরুষের জন্য ৪ মাস আর নারীর জন্য ৬ মাস বিরতি রাখা হয়। এ জন্য বয়স ও লিঙ্গ জানতে চাওয়া হয়। এই দুটি তথ্য আর আপনার ফোন নম্বর আলাদা গোপন জায়গায় থাকে, শুধু আপনি ও প্রশাসক পড়তে পারেন।",
+    onlyAvail: "শুধু যাঁরা এখন দিতে রাজি (সময় পূর্ণ হয়েছে)",
+
+    unavail: "এখন দিতে পারবেন না",
+    verifiedDonor: "প্রশাসক যাচাই করেছেন", verifyDonor: "যাচাই করুন", unverifyDonor: "যাচাই তুলে নিন",
+    editProfile: "প্রোফাইল সম্পাদনা", closeAcct: "অ্যাকাউন্ট বন্ধ করুন",
+    closed: "আপনার দাতার তথ্য ও গোপন নম্বর মুছে ফেলা হয়েছে।",
+    closedVol: "আপনার স্বেচ্ছাসেবকের তথ্য ও গোপন নম্বর মুছে ফেলা হয়েছে।",
+    youPill: "আপনি", agePill: "{n} বছর",
+    g_male: "পুরুষ", g_female: "নারী", g_other: "অন্য / বলতে চাই না",
+    phoneHidden: "ফোন নম্বর গোপন রাখা হয়েছে। রক্ত লাগলে অনুরোধ পোস্ট করুন, মিল থাকা দাতারা এই পেজে বিজ্ঞপ্তি পাবেন।",
+    phoneHiddenNote: "শুধু আপনি ও প্রশাসক দেখছেন",
+    needBloodBtn: "রক্তের অনুরোধ করুন",
+    inMyUpz: "আপনার উপজেলায়", inMyDist: "আপনার জেলায়",
+
+    donEditTitle: "আপনার দাতার প্রোফাইল", volEditTitle: "আপনার স্বেচ্ছাসেবক প্রোফাইল",
+    yourAge: "আপনার বয়স", gender: "লিঙ্গ",
+    areaName: "এলাকা বা গ্রামের নাম (বাড়ির ঠিকানা লিখবেন না)",
+    consentList: "আমি জানি আমার নাম, রক্তের গ্রুপ, জেলা-উপজেলা-এলাকা ও পরবর্তী রক্তদানের হিসাব এই পেজে যাঁদের অ্যাক্সেস আছে তাঁরা দেখতে পাবেন। এতে আমার সম্মতি আছে।",
+    consentShare: "ঐচ্ছিক: কেউ “নম্বর দেখুন” চাপলে আমার ফোন নম্বর দেখতে পাবেন। টিক না দিলে নম্বর গোপন থাকবে।",
+    consentVol: "আমি জানি প্রশাসক অনুমোদন দিলে আমার নাম ও এলাকা তালিকায় আসবে, আর কেউ “নম্বর দেখুন” চাপলে আমার ফোন নম্বরও দেখতে পাবেন। এতে আমার সম্মতি আছে।",
+    volHint: "অনুমোদনের আগে আপনার তথ্য তালিকায় দেখানো হবে না। প্রশাসক দেখে অনুমোদন দিলে তালিকায় আসবে।",
+    volActiveChk: "আমি এখন সক্রিয় আছি (সক্রিয় না থাকলে তালিকায় দেখানো হবে না)",
+    mapLinkOpt: "গুগল ম্যাপের লিংক (ঐচ্ছিক, https:// দিয়ে শুরু)",
+    phoneOptVerified: "ফোন নম্বর (ঐচ্ছিক, যাচাই করা হলে দিন)",
+    hospVerifyHint: "নাম, ঠিকানা ও ফোন নম্বর নির্ভরযোগ্য সূত্র থেকে যাচাই করে দিন। যাচাই না হওয়া পর্যন্ত “যাচাই করা” চিহ্ন দেবেন না। অযাচাইকৃত ফোন নম্বর সাধারণ ব্যবহারকারীদের দেখানো হয় না।",
+    bloodGroupOpt: "রক্তের গ্রুপ (ঐচ্ছিক)",
+    reqHint: "এই পেজে যাঁদের অ্যাক্সেস আছে, তাঁরা “নম্বর দেখুন” চাপলে আপনার ফোন নম্বর দেখতে পাবেন। রোগীর পুরো নাম দেওয়ার দরকার নেই। একজন একসাথে সর্বোচ্চ ৩টি খোলা অনুরোধ রাখতে পারেন।",
+
+    detailLine: "বিস্তারিত: {x}", patientLine: "রোগী: {x}",
+    needByPill: "{d}-এর মধ্যে লাগবে", cancelledPill: "বাতিল", cancelReq: "অনুরোধ বাতিল করুন", okCancel: "অনুরোধ বাতিল করা হয়েছে।",
+    st_pending: "অপেক্ষায়", st_accepted: "দাতা পাওয়া গেছে", st_done: "সম্পন্ন", st_cancelled: "বাতিল",
+    onlyMine: "শুধু আমার অনুরোধ",
+    rPatient: "রোগীর নাম বা ডাকনাম (ঐচ্ছিক)", rNeedBy: "কোন তারিখের মধ্যে রক্ত লাগবে", rDetail: "ওয়ার্ড, বেড বা বিস্তারিত ঠিকানা (ঐচ্ছিক)",
+
+    okReport: "রিপোর্ট পাঠানো হয়েছে। প্রশাসক দেখবেন।",
+    blockedPill: "ব্লক করা", block: "ব্লক করুন", unblock: "আনব্লক করুন",
+    noLogin: "আপনার পরিচয় পাওয়া যাচ্ছে না (সাইন ইন নেই), তাই এখন পোস্ট বা নিবন্ধন করা যাবে না।",
+    blockedNotice: "প্রশাসক আপনার অ্যাকাউন্ট ব্লক করেছেন। আপনি তালিকা দেখতে পারবেন, কিন্তু নতুন পোস্ট বা নিবন্ধন করতে পারবেন না।",
+    volApproved: "প্রশাসক অনুমোদন দিয়েছেন", volPending: "অনুমোদনের অপেক্ষায়", volInactive: "নিষ্ক্রিয়",
+    setActive: "আবার সক্রিয় হই", setInactive: "এখন নিষ্ক্রিয় থাকব", approve: "অনুমোদন দিন", unapprove: "অনুমোদন তুলে নিন",
+
+    campsUp: "আসন্ন ক্যাম্প", campsDone: "শেষ হয়ে যাওয়া ক্যাম্প",
+    regCamp: "ক্যাম্পে নাম লেখান", regCancel: "নাম তুলে নিন",
+    regCount: "{n} জন নাম লিখিয়েছেন", regMine: "আপনি নাম লিখিয়েছেন", regNames: "নাম লেখানো মানুষ ({n})",
+    regTitle: "ক্যাম্পে নিবন্ধন",
+    regHint: "আপনার নাম ও রক্তের গ্রুপ (দিলে) এই পেজে যাঁদের অ্যাক্সেস আছে তাঁরা দেখতে পারেন। ফোন নম্বর নেওয়া হয় না।",
+    regSend: "নাম লেখান",
+    areaTitle: "আমার এলাকা",
+    areaHint: "কাছাকাছি দাতা ও অনুরোধ আগে দেখাতে আপনি নিজে জেলা ও উপজেলা বাছুন। এটি শুধু আপনার ফোনে থাকে। আপনার অবস্থান (GPS) নেওয়া হয় না।",
+    areaClear: "মুছে ফেলুন", areaChange: "এলাকা বদলান",
+    nearOn: "কাছাকাছি আগে: {a}", nearSet: "কাছাকাছি খুঁজুন (এলাকা বাছুন)",
+
+    phoneUnverified: "অযাচাইকৃত নম্বর, শুধু প্রশাসক দেখছেন",
+    emptyDonNearT: "এই খোঁজে কোনো রক্তদাতা মেলেনি",
+    emptyDonNearB: "অন্য উপজেলা বা জেলা দিয়ে খুঁজুন। দাতা না পেলে রক্তের অনুরোধ পোস্ট করুন, মিল থাকা দাতারা এই পেজে বিজ্ঞপ্তি পাবেন।",
+    loadFail: "তালিকা আনা যায়নি। পেজটি আবার খুলুন।",
+
+    eAge: "বয়স ১৮ থেকে ৬০ বছরের মধ্যে হতে হবে।",
+    eGender: "লিঙ্গ বাছুন। পরবর্তী রক্তদানের তারিখ হিসাব করতে এটি লাগে।",
+    eLast: "শেষ রক্তদানের তারিখ আজকের পরের হতে পারে না।",
+    eLastNeeded: "আগে রক্ত দিয়ে থাকলে শেষ দানের তারিখ দিন। না দিয়ে থাকলে বার সংখ্যা ০ রাখুন।",
+    eLimit: "আপনার ৩টি খোলা অনুরোধ আছে। আগেরগুলো সম্পন্ন বা বাতিল করে নতুন অনুরোধ দিন।",
+    eDup: "আপনি এই হাসপাতালে একই গ্রুপের অনুরোধ আজই দিয়েছেন।",
+    eNeedBy: "রক্ত লাগার তারিখ আজ বা তার পরের হতে হবে।",
+    eMap: "গুগল ম্যাপের লিংক https:// দিয়ে শুরু হতে হবে।",
+    eHospDup: "এই জেলায় এই নামে হাসপাতাল আগে থেকেই আছে।",
+    eRegPast: "এই ক্যাম্প শেষ হয়ে গেছে।",
+    okDonSaved: "আপনার দাতার তথ্য সংরক্ষিত হয়েছে।", okVolSaved: "আপনার স্বেচ্ছাসেবক তথ্য সংরক্ষিত হয়েছে।",
+    okReg: "ক্যাম্পে আপনার নাম লেখা হয়েছে।", okArea: "আপনার এলাকা ঠিক করা হয়েছে।",
+    okDon: "আপনি দাতার তালিকায় যোগ হয়েছেন। ধন্যবাদ।",
+    okVol: "আপনার আবেদন জমা হয়েছে। প্রশাসক অনুমোদন দিলে আপনি তালিকায় আসবেন।",
+
+    nRegDon: "নিবন্ধন সম্পন্ন: আপনি এখন রক্তদাতাদের তালিকায় আছেন।",
+    nVerified: "প্রশাসক আপনার দাতার তথ্য যাচাই করেছেন।",
+    nVolWait: "আপনার স্বেচ্ছাসেবক আবেদন প্রশাসকের অনুমোদনের অপেক্ষায় আছে।",
+    nVolOk: "প্রশাসক আপনাকে স্বেচ্ছাসেবক হিসেবে অনুমোদন দিয়েছেন।",
+    nReqAdmin: "প্রশাসক আপনার {g} রক্তের অনুরোধের অবস্থা বদলে দিয়েছেন: {s}।",
+    nReqOld: "আপনার {g} রক্তের অনুরোধ ({h}) ৭ দিনের বেশি পুরনো। রক্ত পেয়ে থাকলে “সম্পন্ন” চিহ্ন দিন, না হলে বাতিল করুন।",
+    nReqMatch: "{d}: {g} রক্ত লাগবে, {h}। আপনার গ্রুপ থেকে দেওয়া যেতে পারে (চূড়ান্ত মিল হাসপাতাল দেখবে)।",
+    nVolReq: "আপনার জেলায় {g} রক্তের অনুরোধ আছে ({h})। দাতা খুঁজতে সাহায্য করতে পারেন।",
+    nAdminVol: "{n} জন স্বেচ্ছাসেবকের অনুমোদন বাকি।",
+    nAdminRep: "{n}টি রিপোর্ট দেখার অপেক্ষায় আছে।",
+
+    adminOnly: "এই ট্যাব শুধু প্রশাসকের জন্য।",
+    adminStatsT: "সংখ্যায় এই পেজ",
+    adminLiveNote: "এই হিসাব সরাসরি ডেটাবেস থেকে আসে, নিজে নিজে আপডেট হয়।",
+    stCancelled: "বাতিল অনুরোধ", stVolPend: "অনুমোদন বাকি (স্বেচ্ছাসেবক)", stRep: "রিপোর্ট করা পোস্ট", stBlocked: "ব্লক করা অ্যাকাউন্ট",
+    admVol: "স্বেচ্ছাসেবক", admRep: "রিপোর্ট", admUsers: "ব্যবহারকারী", admLog: "প্রশাসকের কাজের লগ", admBackup: "ব্যাকআপ ও পুনরুদ্ধার",
+    adminHospHint: "হাসপাতাল যোগ, সম্পাদনা ও মোছা হয় “হাসপাতাল” ট্যাবে। ক্যাম্প, অনুরোধ ও দাতার তথ্য মোছা হয় সেই ট্যাবের কার্ডে।",
+    repNone: "কোনো রিপোর্ট নেই।", repGone: "পোস্টটি আর নেই",
+    repKind_request: "রক্তের অনুরোধ", repKind_camp: "ক্যাম্প", repKind_donor: "দাতা", repKind_volunteer: "স্বেচ্ছাসেবক",
+    usersNone: "এখনও কেউ নিবন্ধন করেননি।", unnamed: "নামহীন", roleDonor: "দাতা", nReqs: "{n}টি অনুরোধ", nCamps: "{n}টি ক্যাম্প",
+    logNone: "এখনও কোনো লগ নেই।",
+    act_backup: "ব্যাকআপ নামানো হয়েছে", act_restore: "ব্যাকআপ থেকে ফেরানো হয়েছে",
+    act_block: "ব্যবহারকারী ব্লক", act_unblock: "ব্লক তোলা হয়েছে",
+    act_vol_approve: "স্বেচ্ছাসেবক অনুমোদন", act_vol_unapprove: "অনুমোদন তুলে নেওয়া", act_vol_delete: "স্বেচ্ছাসেবক মোছা", act_volunteer_delete: "স্বেচ্ছাসেবক মোছা",
+    act_donor_verify: "দাতা যাচাই", act_donor_unverify: "দাতার যাচাই তোলা", act_donor_delete: "দাতা মোছা",
+    act_request_pending: "অনুরোধ আবার চালু", act_request_accepted: "অনুরোধে দাতা পাওয়া গেছে", act_request_done: "অনুরোধ সম্পন্ন",
+    act_request_cancelled: "অনুরোধ বাতিল", act_request_delete: "অনুরোধ মোছা", act_camp_delete: "ক্যাম্প মোছা",
+    act_hospital_verify: "হাসপাতাল যাচাই", act_hospital_unverify: "হাসপাতালের যাচাই তোলা", act_hospital_delete: "হাসপাতাল মোছা",
+    act_hospital_add: "হাসপাতাল যোগ", act_hospital_edit: "হাসপাতাল সম্পাদনা", act_reports_dismiss: "রিপোর্ট সরানো",
+
+    backupExplain: "এই বোতাম চাপলে পেজের সব তথ্য (দাতা, অনুরোধ, হাসপাতাল, স্বেচ্ছাসেবক, ক্যাম্প ও গোপন ফোন নম্বরসহ) একটি ফাইলে নামানো যাবে। নিয়মিত ব্যাকআপ রাখুন।",
+    backupBtn: "ব্যাকআপ ফাইল নামান",
+    backupPrivate: "ফাইলে ব্যক্তিগত ফোন নম্বর, বয়স ও লিঙ্গ আছে। এটি নিরাপদ জায়গায় রাখুন, কাউকে দেবেন না।",
+    dlNo: "এই ভিউতে ফাইল নামানোর সুবিধা চালু নেই।",
+    dlDeclined: "ফাইল নামানো বাতিল করা হয়েছে।", dlFail: "ফাইল নামানো যায়নি।", okBackup: "ব্যাকআপ ফাইল নামানো হয়েছে।",
+    restorePick: "ব্যাকআপ ফাইল বাছুন (.json)",
+    restoreBad: "এটি রক্ত বন্ধুর ব্যাকআপ ফাইল নয়, অথবা ফাইলটি নষ্ট।",
+    restoreSummary: "ফাইলে মোট {n}টি ডকুমেন্ট আছে।",
+    restoreWarn: "ফেরালে একই আইডির বর্তমান তথ্য ফাইলের তথ্য দিয়ে বদলে যাবে। ফাইলে নেই এমন নতুন তথ্য মুছবে না।",
+    restoreBtn: "ফাইল থেকে ফেরান",
+    restoreProg: "{a}/{b} ফেরানো হয়েছে…", restoreDone: "{n}টি ফেরানো হয়েছে, {s}টি বাদ গেছে।",
+    restoreFail: "ফেরানো মাঝপথে থেমে গেছে ({a}টি হয়েছে)। আবার চেষ্টা করুন।",
+
+    iElig: "কারা রক্ত দিতে পারেন",
+    elig: [
+      "বয়স সাধারণত ১৮ থেকে ৬০ বছর (বাংলাদেশের ব্লাড ব্যাংকের নিয়ম)। ডব্লিউএইচও-র নির্দেশিকায় সাধারণ সীমা ১৮ থেকে ৬৫।",
+      "ওজন কমপক্ষে ৪৫ কেজি। কিছু জায়গায় ৫০ কেজি চায়।",
+      "শরীর সুস্থ থাকতে হবে। জ্বর, সংক্রমণ বা দুর্বলতা থাকলে রক্ত দেওয়া যাবে না।",
+      "হিমোগ্লোবিন যথেষ্ট থাকতে হবে। ন্যূনতম মান ব্লাড ব্যাংকভেদে ১১.৫ থেকে ১৩ গ্রাম/ডেসিলিটারের মধ্যে ধরা হয়। ব্লাড ব্যাংক নিজেই পরীক্ষা করে।",
+      "নাড়ির গতি স্বাভাবিক থাকতে হয়, প্রতি মিনিটে ৬০ থেকে ১০০।",
+      "সেদিন ডাক্তার বা ব্লাড ব্যাংক পরীক্ষা করে যোগ্য মনে করলেই রক্ত নেওয়া হয়।"
+    ],
+    iGap: "দুই বার রক্ত দেওয়ার মধ্যে বিরতি",
+    gap: [
+      "পুরুষ: সাধারণত ৪ মাস পর পর।",
+      "নারী: সাধারণত ৬ মাস পর পর।",
+      "এই পেজে পুরুষের জন্য ৪ মাস ধরা হয়। নারী এবং “অন্য / বলতে চাই না” বাছলে ৬ মাস ধরা হয়।",
+      "বিরতির সময় পূর্ণ হওয়া মানেই রক্ত দেওয়ার অনুমতি নয়। বয়স, স্বাস্থ্য, হিমোগ্লোবিন ও ব্লাড ব্যাংকের নিয়ম দেখে চিকিৎসক বা ব্লাড ব্যাংক চূড়ান্ত সিদ্ধান্ত নেন।"
+    ],
+    iNo: "কখন রক্ত দেওয়া যাবে না বা আগে ডাক্তারকে জিজ্ঞেস করবেন",
+    no: [
+      "জ্বর, সর্দি-কাশি, সংক্রমণ বা অসুস্থতা থাকলে।",
+      "অ্যান্টিবায়োটিক, অ্যাসপিরিন বা ব্যথার ওষুধ, অ্যান্টিহিস্টামিন বা ইনসুলিন নিলে আগে ডাক্তারকে জিজ্ঞেস করুন। অ্যাসপিরিন বা ব্যথার ওষুধ খেলে অন্তত ৩ দিন পরে।",
+      "গর্ভবতী বা বুকের দুধ খাওয়ানো মা। সন্তান জন্মের বা গর্ভপাতের পর অন্তত ৬ মাস অপেক্ষা করতে হয়।",
+      "গত ৬ মাসের মধ্যে ট্যাটু করালে।",
+      "হেপাটাইটিস বি বা সি, এইচআইভি বা রক্তের মাধ্যমে ছড়ায় এমন অন্য সংক্রমণ থাকলে।",
+      "সম্প্রতি অস্ত্রোপচার, দাঁত তোলা বা টিকা নিলে ডাক্তার বা ব্লাড ব্যাংককে জিজ্ঞেস করুন।",
+      "ডায়াবেটিস, হৃদরোগ, উচ্চ রক্তচাপ বা অন্য দীর্ঘমেয়াদি রোগ থাকলে আগে ডাক্তারকে জিজ্ঞেস করুন।"
+    ],
+    iBefore: "রক্ত দেওয়ার আগে",
+    before: [
+      "রক্ত দেওয়ার ১ থেকে ৪ ঘণ্টা আগে কিছু খেয়ে নিন। খালি পেটে যাবেন না।",
+      "আগে অন্তত ৫০০ মিলিলিটার (প্রায় দুই গ্লাস) পানি খান।",
+      "আগের ২৪ ঘণ্টা মদ্যপান করবেন না। আগের ও পরের ৩০ মিনিট ধূমপান করবেন না।",
+      "যে ওষুধ খান তার কথা ডাক্তার বা ব্লাড ব্যাংককে জানান।",
+      "জ্বর বা দুর্বলতা থাকলে সুস্থ হওয়া পর্যন্ত অপেক্ষা করুন।"
+    ],
+    iAfter: "রক্ত দেওয়ার পরে",
+    after: [
+      "১০ থেকে ১৫ মিনিট বিশ্রাম নিন।",
+      "পরের ২৪ ঘণ্টায় স্বাভাবিকের চেয়ে ৩ থেকে ৪ গ্লাস বেশি পানি বা তরল খান।",
+      "অন্তত ১ দিন ভারী বা ঝুঁকির কাজ এড়িয়ে চলুন।",
+      "মাথা ঘুরলে বা দুর্বল লাগলে শুয়ে পড়ুন। না কমলে ডাক্তার দেখান।"
+    ],
+    groupFacts: [
+      "রক্তের গ্রুপ A, B, AB ও O। প্লাস (+) বা মাইনাস (−) মানে Rh ফ্যাক্টর আছে বা নেই।",
+      "O− গ্রুপের লাল রক্তকণিকা প্রায় সব গ্রুপের রোগীকে দেওয়া যায়, তাই জরুরি অবস্থায় এর চাহিদা বেশি।",
+      "AB+ গ্রুপের রোগী সব গ্রুপের লাল রক্তকণিকা নিতে পারেন।",
+      "ওপরের ছক শুধু লাল রক্তকণিকার সাধারণ নিয়ম। কাকে কোন রক্ত দেওয়া হবে তা পরীক্ষা (ক্রসম্যাচ) করে ডাক্তার বা ব্লাড ব্যাংক ঠিক করেন।"
+    ],
+    iEmerg: "জরুরি অবস্থায় কী করবেন",
+    emerg: [
+      "আগে রোগী যে হাসপাতালে আছেন, সেখানকার ডাক্তার বা ব্লাড ব্যাংকে যোগাযোগ করুন। তাঁরা বলবেন কোন গ্রুপের কত ব্যাগ রক্ত লাগবে।",
+      "রওনা দেওয়ার আগে ফোন করে জেনে নিন ব্লাড ব্যাংক খোলা আছে কি না।",
+      "জীবন বিপন্ন হলে ৯৯৯ নম্বরে ফোন করুন।",
+      "পরিবার ও পরিচিতদের জানান, আর এই পেজে অনুরোধ পোস্ট করুন। অনুরোধ ফোন নম্বরসহ শেয়ার করা যায়।",
+      "রক্তের বদলে টাকা চাইলে বা আগে টাকা পাঠাতে বললে সাবধান হোন। রক্ত বেচাকেনা নিষিদ্ধ।"
+    ],
+    iSources: "তথ্যের সূত্র",
+    iNote: "এগুলো নির্ভরযোগ্য সূত্র থেকে নেওয়া সাধারণ নিয়ম। ব্লাড ব্যাংকভেদে মান কিছুটা আলাদা হতে পারে। চূড়ান্ত যোগ্যতা চিকিৎসক বা ব্লাড ব্যাংক ঠিক করবেন। তথ্য সর্বশেষ মিলিয়ে দেখা হয়েছে: ১৫ ডিসেম্বর ২০২৬।",
+
+    aboutP: [
+      "রক্ত বন্ধু স্বেচ্ছাসেবকদের চালানো একটি রক্তদান পেজ। এখানে রক্ত লাগলে অনুরোধ দেওয়া যায়, রক্ত দিতে চাইলে দাতা হিসেবে যোগ হওয়া যায়, আর ক্যাম্প, হাসপাতাল ও স্বেচ্ছাসেবকের তথ্য দেখা যায়।",
+      "এটি হাসপাতাল বা জরুরি চিকিৎসাসেবার বিকল্প নয়। জরুরি অবস্থায় আগে হাসপাতালে যান বা ৯৯৯ নম্বরে ফোন করুন।",
+      "এখানকার তথ্য ব্যবহারকারীরা নিজে দেন। “যাচাই করা” চিহ্ন শুধু প্রশাসক যাচাই করলে দেখা যায়।"
+    ],
+    privP: [
+      "আমরা যা রাখি: দাতার নাম, বয়স, লিঙ্গ, রক্তের গ্রুপ, জেলা-উপজেলা-এলাকা, শেষ রক্তদানের তারিখ ও বার সংখ্যা। রক্তের অনুরোধে রোগীর নাম বা ডাকনাম, হাসপাতাল ও যোগাযোগের নম্বর। এগুলো আপনি নিজে ফর্মে দেন।",
+      "কে কী দেখে: এই পেজে যাঁদের অ্যাক্সেস আছে (সাইন ইন করা থাকতে হয়), তাঁরা দাতার নাম, গ্রুপ, এলাকা ও পরবর্তী রক্তদানের হিসাব দেখতে পান। বয়স ও লিঙ্গ আলাদা গোপন জায়গায় থাকে। শুধু আপনি আর প্রশাসক তা পড়তে পারেন।",
+      "ফোন নম্বর: দাতা “নম্বর দেখুন”-এ সম্মতি না দিলে নম্বর একই গোপন জায়গায় থাকে। রক্তের অনুরোধ ও ক্যাম্পে দেওয়া নম্বর কেউ “নম্বর দেখুন” চাপলে দেখা যায়।",
+      "আমরা বাড়ির ঠিকানা চাই না। আপনার অবস্থান (GPS) সংগ্রহ করা হয় না। “কাছাকাছি” দেখানো হয় আপনার বাছা জেলা-উপজেলা দিয়ে, যা শুধু আপনার ফোনে থাকে।",
+      "আপনি নিজের তথ্য যেকোনো সময় সম্পাদনা করতে পারেন, বা “অ্যাকাউন্ট বন্ধ করুন” চেপে মুছে ফেলতে পারেন। তাতে দাতার তথ্য, বয়স, লিঙ্গ ও গোপন নম্বর মুছে যায়।",
+      "নিরাপত্তার জন্য প্রশাসক সব তথ্য দেখতে পারেন। প্রশাসকের নেওয়া পদক্ষেপ (যাচাই, ব্লক, মোছা ইত্যাদি) একটি লগে রাখা হয়।",
+      "তথ্য এই পেজের নিজস্ব ডেটাবেসে (Claude প্ল্যাটফর্মে) জমা থাকে। আমরা এটি বিক্রি করি না, বিজ্ঞাপনেও ব্যবহার করি না।"
+    ],
+    termsP: [
+      "রক্ত বিক্রি, কেনা বা টাকার বিনিময়ে রক্ত দেওয়া নিষিদ্ধ।",
+      "ভুয়া বা মিথ্যা রক্তের অনুরোধ দেওয়া যাবে না। একজন একসাথে সর্বোচ্চ ৩টি খোলা অনুরোধ রাখতে পারেন।",
+      "অন্যের নাম বা পরিচয়ে নিবন্ধন করা যাবে না। এক অ্যাকাউন্টে একটি দাতার প্রোফাইল থাকবে।",
+      "রোগীর ব্যক্তিগত তথ্য, যেমন পুরো নাম বা অসুখের বিবরণ, পোস্টে দেওয়া যাবে না।",
+      "কাউকে বিরক্ত বা হয়রানি করা এবং স্প্যাম পাঠানো যাবে না।",
+      "পরবর্তী রক্তদানের হিসাব শুধু সময় গোনা। রক্ত দেওয়ার যোগ্যতা, রক্তের গ্রুপের মিল ও ক্রসম্যাচ চূড়ান্তভাবে ঠিক করেন চিকিৎসক, হাসপাতাল বা ব্লাড ব্যাংক।",
+      "নিয়ম ভাঙলে প্রশাসক পোস্ট মুছে দিতে বা অ্যাকাউন্ট ব্লক করতে পারেন।",
+      "এই পেজ স্বেচ্ছাসেবকদের তৈরি। সব তথ্য সবসময় ঠিক ও হালনাগাদ থাকবে, এমন নিশ্চয়তা আমরা দিতে পারি না।"
+    ]
+  });
+
+  Object.assign(S.en, {
+    appName: "Blood Bond",
+    tHome: "Home", tAdmin: "Admin",
+    notifTitle: "Notifications",
+    notifNote: "These notifications show only inside this page. SMS and phone notifications are not switched on yet.",
+    notifNone: "No notifications right now.",
+    nextQuote: "Another quote",
+    searchPh: "Search by name, area, hospital or camp",
+    division: "Division", allDivisions: "All divisions", optional: "optional",
+
+    homeWelcome: "Welcome to Blood Bond",
+    homeTag: "People for people: in the bond of blood we are all family.",
+    homeSlogan: "Give blood, save lives. Stand by humanity.",
+    goReq: "Request blood", goDon: "Join as a donor", goDonList: "See donors",
+    myDonorT: "Your next donation",
+    hmTitle: "Right now",
+    hmDonors: "Donors", hmReady: "Willing, wait over", hmOpen: "Open requests", hmVol: "Volunteers", hmHosp: "Hospitals",
+    hmNote: "These numbers come straight from the database and update by themselves. They count only people registered on this page.",
+    motTitle: "You can be a lifesaver too",
+    motBody: "Your voluntary blood donation can bring a ray of hope into another person's life. Let us work together so that no one is left helpless for want of blood.",
+    motBtn: "Register as a donor",
+    ft1: "Blood Bond: in the service of humanity, by people's side.",
+    ft2: "We dream of a beautiful world where no one is left helpless for want of blood.",
+    ft3: "Give blood, save lives. ❤️",
+
+    cdNever: "Has not donated yet",
+    cdNeverNote: "By their own account no blood has been given before, so no waiting time is shown. The blood bank will check health before a first donation.",
+    cdNeverPill: "First-time donor",
+    cdLast: "Last donation: {d}",
+    cdNext: "Next possible date: {d}",
+    cdLeft: "{n} days to go",
+    cdGap: "The gap between two donations is set to {n} months (4 months for men, 6 months for women and others).",
+    cdDue: "It is time for your next donation, subject to a doctor's health check.",
+    cdNote: "This only counts time. A finished waiting period is not permission to donate. A doctor or the blood bank makes the final decision after checking age, health, haemoglobin and their own rules.",
+    cdBar: "Progress towards the next donation",
+    cdRest: "{n} more days to wait",
+    cdReady: "Willing to give",
+    remind: "{name}, it is time for your next donation, subject to a doctor's health check.",
+    donHint: "Between two donations, men usually wait 4 months and women 6 months. That is why we ask for age and gender. These two details and your phone number are kept in a separate private place that only you and the admin can read.",
+    onlyAvail: "Only donors willing now (waiting time over)",
+
+    unavail: "Not available now",
+    verifiedDonor: "Checked by admin", verifyDonor: "Mark checked", unverifyDonor: "Remove check",
+    editProfile: "Edit profile", closeAcct: "Close account",
+    closed: "Your donor details and private number have been deleted.",
+    closedVol: "Your volunteer details and private number have been deleted.",
+    youPill: "You", agePill: "{n} years",
+    g_male: "Male", g_female: "Female", g_other: "Other / prefer not to say",
+    phoneHidden: "The phone number is kept private. If you need blood, post a request and matching donors will be notified on this page.",
+    phoneHiddenNote: "Only you and the admin see this",
+    needBloodBtn: "Request blood",
+    inMyUpz: "In your upazila", inMyDist: "In your district",
+
+    donEditTitle: "Your donor profile", volEditTitle: "Your volunteer profile",
+    yourAge: "Your age", gender: "Gender",
+    areaName: "Area or village name (do not write your home address)",
+    consentList: "I understand that my name, blood group, district, upazila, area and next-donation countdown can be seen by everyone with access to this page. I agree to this.",
+    consentShare: "Optional: let people see my phone number when they tap “Show number”. If you leave this unticked, the number stays private.",
+    consentVol: "I understand that once the admin approves me, my name and area appear in the list and my phone number shows when someone taps “Show number”. I agree to this.",
+    volHint: "Your details are not shown in the list until the admin has checked and approved them.",
+    volActiveChk: "I am active now (inactive volunteers are not shown in the list)",
+    mapLinkOpt: "Google Maps link (optional, starts with https://)",
+    phoneOptVerified: "Phone number (optional, only if verified)",
+    hospVerifyHint: "Add the name, address and phone number only after checking them in a reliable source. Do not mark a hospital as verified until then. Unverified phone numbers are hidden from ordinary users.",
+    bloodGroupOpt: "Blood group (optional)",
+    reqHint: "Anyone with access to this page can see your phone number after tapping “Show number”. You do not need to give the patient's full name. One person can keep at most 3 open requests at a time.",
+
+    detailLine: "Details: {x}", patientLine: "Patient: {x}",
+    needByPill: "Needed by {d}", cancelledPill: "Cancelled", cancelReq: "Cancel request", okCancel: "Request cancelled.",
+    st_pending: "Pending", st_accepted: "Donor found", st_done: "Completed", st_cancelled: "Cancelled",
+    onlyMine: "Only my requests",
+    rPatient: "Patient's name or nickname (optional)", rNeedBy: "Needed by which date", rDetail: "Ward, bed or full address (optional)",
+
+    okReport: "Report sent. The admin will look at it.",
+    blockedPill: "Blocked", block: "Block", unblock: "Unblock",
+    noLogin: "We cannot tell who you are (not signed in), so you cannot post or register right now.",
+    blockedNotice: "The admin has blocked your account. You can view the lists but cannot post or register.",
+    volApproved: "Approved by admin", volPending: "Waiting for approval", volInactive: "Inactive",
+    setActive: "Make me active again", setInactive: "Make me inactive", approve: "Approve", unapprove: "Remove approval",
+
+    campsUp: "Upcoming camps", campsDone: "Finished camps",
+    regCamp: "Register for this camp", regCancel: "Remove my name",
+    regCount: "{n} registered", regMine: "You are registered", regNames: "People registered ({n})",
+    regTitle: "Camp registration",
+    regHint: "Your name and blood group (if given) can be seen by people with access to this page. Phone numbers are not collected.",
+    regSend: "Register",
+    areaTitle: "My area",
+    areaHint: "Pick your own district and upazila to see nearby donors and requests first. This stays on your phone only. Your location (GPS) is not collected.",
+    areaClear: "Clear", areaChange: "Change area",
+    nearOn: "Nearby first: {a}", nearSet: "Find nearby (pick area)",
+
+    phoneUnverified: "Unverified number, shown to the admin only",
+    emptyDonNearT: "No donors found for this search",
+    emptyDonNearB: "Try another upazila or district. If you cannot find a donor, post a blood request and matching donors will be notified on this page.",
+    loadFail: "The list could not be loaded. Please reopen the page.",
+
+    eAge: "Age must be between 18 and 60.",
+    eGender: "Choose your gender. It is needed to work out the next donation date.",
+    eLast: "The last donation date cannot be after today.",
+    eLastNeeded: "If you have donated before, enter the last donation date. If not, keep the number of times at 0.",
+    eLimit: "You already have 3 open requests. Finish or cancel one before posting a new request.",
+    eDup: "You already posted a request for this group at this hospital today.",
+    eNeedBy: "The needed-by date must be today or later.",
+    eMap: "The Google Maps link must start with https://",
+    eHospDup: "A hospital with this name already exists in this district.",
+    eRegPast: "This camp is over.",
+    okDonSaved: "Your donor details are saved.", okVolSaved: "Your volunteer details are saved.",
+    okReg: "Your name is on the camp list.", okArea: "Your area is set.",
+    okDon: "You are on the donor list. Thank you.",
+    okVol: "Your application is in. You will appear in the list once the admin approves it.",
+
+    nRegDon: "Registration complete: you are now on the donor list.",
+    nVerified: "The admin has checked your donor details.",
+    nVolWait: "Your volunteer application is waiting for the admin's approval.",
+    nVolOk: "The admin has approved you as a volunteer.",
+    nReqAdmin: "The admin changed the status of your {g} blood request: {s}.",
+    nReqOld: "Your {g} blood request ({h}) is more than 7 days old. Mark it completed if you got blood, or cancel it.",
+    nReqMatch: "{d}: {g} blood needed, {h}. Your group may be able to give (the hospital makes the final match).",
+    nVolReq: "There is a {g} blood request in your district ({h}). You can help find a donor.",
+    nAdminVol: "{n} volunteers are waiting for approval.",
+    nAdminRep: "{n} reports are waiting to be looked at.",
+
+    adminOnly: "This tab is for the admin only.",
+    adminStatsT: "This page in numbers",
+    adminLiveNote: "These figures come straight from the database and update by themselves.",
+    stCancelled: "Cancelled requests", stVolPend: "Volunteers awaiting approval", stRep: "Reported posts", stBlocked: "Blocked accounts",
+    admVol: "Volunteers", admRep: "Reports", admUsers: "Users", admLog: "Admin action log", admBackup: "Backup and restore",
+    adminHospHint: "Add, edit and delete hospitals in the “Hospitals” tab. Camps, requests and donors are deleted from their cards in their own tabs.",
+    repNone: "No reports.", repGone: "The post no longer exists",
+    repKind_request: "Blood request", repKind_camp: "Camp", repKind_donor: "Donor", repKind_volunteer: "Volunteer",
+    usersNone: "Nobody has registered yet.", unnamed: "No name", roleDonor: "Donor", nReqs: "{n} requests", nCamps: "{n} camps",
+    logNone: "No log entries yet.",
+    act_backup: "Backup downloaded", act_restore: "Restored from backup",
+    act_block: "User blocked", act_unblock: "User unblocked",
+    act_vol_approve: "Volunteer approved", act_vol_unapprove: "Approval removed", act_vol_delete: "Volunteer deleted", act_volunteer_delete: "Volunteer deleted",
+    act_donor_verify: "Donor checked", act_donor_unverify: "Donor check removed", act_donor_delete: "Donor deleted",
+    act_request_pending: "Request reopened", act_request_accepted: "Request: donor found", act_request_done: "Request completed",
+    act_request_cancelled: "Request cancelled", act_request_delete: "Request deleted", act_camp_delete: "Camp deleted",
+    act_hospital_verify: "Hospital verified", act_hospital_unverify: "Hospital verification removed", act_hospital_delete: "Hospital deleted",
+    act_hospital_add: "Hospital added", act_hospital_edit: "Hospital edited", act_reports_dismiss: "Reports cleared",
+
+    backupExplain: "This button saves everything on the page (donors, requests, hospitals, volunteers, camps and the private phone numbers) into one file. Keep regular backups.",
+    backupBtn: "Download backup file",
+    backupPrivate: "The file holds private phone numbers, ages and genders. Keep it somewhere safe and do not share it.",
+    dlNo: "Saving files is not available in this view.",
+    dlDeclined: "The download was cancelled.", dlFail: "The file could not be saved.", okBackup: "Backup file saved.",
+    restorePick: "Choose a backup file (.json)",
+    restoreBad: "This is not a Blood Bond backup file, or the file is damaged.",
+    restoreSummary: "The file holds {n} documents.",
+    restoreWarn: "Restoring replaces current data that has the same id with the data in the file. New data that is not in the file is not deleted.",
+    restoreBtn: "Restore from file",
+    restoreProg: "{a}/{b} restored…", restoreDone: "{n} restored, {s} skipped.",
+    restoreFail: "Restoring stopped part-way ({a} done). Please try again.",
+
+    iElig: "Who can donate",
+    elig: [
+      "Age is usually 18 to 60 (the rule at Bangladeshi blood banks). WHO guidance gives a general range of 18 to 65.",
+      "Weight at least 45 kg. Some places ask for 50 kg.",
+      "You must be in good health. Do not donate with a fever, infection or weakness.",
+      "Haemoglobin must be high enough. The minimum used is between 11.5 and 13 g/dl depending on the blood bank, which tests it itself.",
+      "Pulse should be normal, 60 to 100 beats a minute.",
+      "On the day, the doctor or blood bank checks you and decides."
+    ],
+    iGap: "Gap between two donations",
+    gap: [
+      "Men: usually at least 4 months between donations.",
+      "Women: usually at least 6 months.",
+      "On this page men get 4 months. Women, and anyone who chose “Other / prefer not to say”, get 6 months.",
+      "A finished waiting period is not permission to donate. A doctor or the blood bank makes the final decision after checking age, health, haemoglobin and their own rules."
+    ],
+    iNo: "When not to donate, or ask a doctor first",
+    no: [
+      "You have a fever, cold, infection or feel unwell.",
+      "You take antibiotics, aspirin or painkillers, antihistamines or insulin: ask a doctor first. After aspirin or painkillers, wait at least 3 days.",
+      "You are pregnant or breastfeeding. After a birth or miscarriage, wait at least 6 months.",
+      "You had a tattoo in the last 6 months.",
+      "You have hepatitis B or C, HIV or another infection carried in blood.",
+      "Recent surgery, tooth extraction or vaccination: ask the doctor or blood bank.",
+      "Diabetes, heart disease, high blood pressure or another long-term illness: ask a doctor first."
+    ],
+    iBefore: "Before donating",
+    before: [
+      "Eat something 1 to 4 hours before. Do not go on an empty stomach.",
+      "Drink at least 500 ml of water (about two glasses) beforehand.",
+      "No alcohol for 24 hours before. No smoking for 30 minutes before and after.",
+      "Tell the doctor or blood bank about any medicine you take.",
+      "If you have a fever or feel weak, wait until you are well."
+    ],
+    iAfter: "After donating",
+    after: [
+      "Rest for 10 to 15 minutes.",
+      "Drink 3 to 4 extra glasses of water or other fluids over the next 24 hours.",
+      "Avoid heavy or risky work for at least 1 day.",
+      "If you feel dizzy or weak, lie down. See a doctor if it does not pass."
+    ],
+    groupFacts: [
+      "Blood groups are A, B, AB and O. Plus (+) or minus (−) shows whether the Rh factor is present.",
+      "Red cells of group O− can be given to patients of almost every group, so it is needed a lot in emergencies.",
+      "A patient of group AB+ can receive red cells from every group.",
+      "The table above is the general rule for red blood cells only. The doctor or blood bank decides who gets which blood after testing (crossmatch)."
+    ],
+    iEmerg: "What to do in an emergency",
+    emerg: [
+      "First contact the doctor or blood bank of the hospital where the patient is. They will tell you the group and how many bags are needed.",
+      "Call before you set off to check that the blood bank is open.",
+      "If life is in danger, call 999.",
+      "Tell family and friends, and post a request on this page. A request can be shared with its phone number.",
+      "Be careful if anyone asks for money for blood, or asks you to send money first. Selling blood is not allowed."
+    ],
+    iSources: "Sources",
+    iNote: "These are general rules taken from reliable sources. Values differ a little between blood banks. A doctor or the blood bank makes the final decision on eligibility. Last checked: 15 December 2026.",
+
+    aboutP: [
+      "Blood Bond is a volunteer-run blood donation page. You can post a request if you need blood, join as a donor if you can give it, and see camps, hospitals and volunteers.",
+      "It is not a substitute for a hospital or emergency care. In an emergency, go to a hospital first or call 999.",
+      "The details here are entered by users. A “verified” mark appears only after the admin has checked."
+    ],
+    privP: [
+      "What we keep: a donor's name, age, gender, blood group, district, upazila, area, last donation date and number of donations. In a blood request: the patient's name or nickname, the hospital and a contact number. You enter all of this yourself.",
+      "Who sees what: people with access to this page (they must be signed in) can see a donor's name, group, area and next-donation countdown. Age and gender are kept in a separate private place that only you and the admin can read.",
+      "Phone numbers: unless a donor agrees to “Show number”, the number stays in that same private place. Numbers given in blood requests and camps show when someone taps “Show number”.",
+      "We do not ask for your home address. Your location (GPS) is not collected. “Nearby” uses the district and upazila you pick, which stays on your phone only.",
+      "You can edit your details at any time, or delete them with “Close account”. That removes your donor details, age, gender and private number.",
+      "For safety the admin can see all details. Actions the admin takes (verify, block, delete and so on) are written to a log.",
+      "The data is stored in this page's own database (on the Claude platform). We do not sell it or use it for ads."
+    ],
+    termsP: [
+      "Selling or buying blood, or giving blood for money, is not allowed.",
+      "Do not post fake or false blood requests. One person can keep at most 3 open requests at a time.",
+      "Do not register under someone else's name or identity. One account has one donor profile.",
+      "Do not post a patient's personal details, such as their full name or illness.",
+      "Do not harass or bother anyone, and do not send spam.",
+      "The next-donation count only counts time. Eligibility to donate, blood group match and crossmatch are decided finally by a doctor, hospital or blood bank.",
+      "The admin may delete posts or block accounts that break these rules.",
+      "This page is built by volunteers. We cannot promise that every detail is always correct or up to date."
+    ]
+  });
+
+
+  /* ===== core: constants, state, helpers, write layer ===== */
+  var OLD_DAYS = 7, MAX_OPEN = 3;
+  var MAIN = ["requests", "donors", "camps", "hospitals", "volunteers"];
+  var RAWS = ["hospitals", "donors", "volunteers", "requests", "camps", "campRegs", "flags", "priv", "reports", "adminLog"];
+  var TABS = ["home", "requests", "donors", "camps", "hospitals", "volunteers", "info", "admin"];
+  var LISTS = MAIN;
+
+  var state = {
+    lang: "bn", tab: "home", group: "", div: "", dist: "", upz: "", kind: "", q: "",
+    compat: true, showOld: false, onlyFlag: false, onlyAvail: false, mine: false, near: false,
+    raw: {}, requests: [], donors: [], camps: [], hospitals: [], volunteers: [], regs: [], reportItems: [], repAgg: {}, logs: [],
+    loaded: {}, failed: {}, revealed: {}, db: null, dbMissing: false, slow: false, ready: false, canWrite: null, canEdit: false, uid: null, dl: null, notifs: [],
+    editHosp: null, editDon: false, editVol: false, regCamp: null, area: { dist: "", upz: "" },
+    seenAt: 0, seenAtOpen: 0, notifOpen: false, qi: {}, qEls: {}, restore: null, today: ""
+  };
+  RAWS.forEach(function (k) { state.raw[k] = {}; });
+  function allMainLoaded() { return MAIN.every(function (k) { return state.loaded[k]; }); }
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  (function () {
+    var sl = lsGet("rb-lang"); if (sl === "en" || sl === "bn") state.lang = sl;
+    try { var sa = JSON.parse(lsGet("rb-area") || "null"); if (sa && typeof sa.dist === "string") state.area = { dist: sa.dist, upz: sa.upz || "" }; } catch (e) {}
+  })();
+
+  function $(id) { return document.getElementById(id); }
+  function qa(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function t(k, o) {
+    var s = S[state.lang][k];
+    if (s === undefined) s = S.bn[k];
+    if (s === undefined) return k;
+    if (o && typeof s === "string") Object.keys(o).forEach(function (x) { s = s.split("{" + x + "}").join(o[x]); });
+    return s;
+  }
+  function nf(n) { return Number(n).toLocaleString(state.lang === "bn" ? "bn-BD" : "en-US"); }
+  function gl(g) { return String(g || "").replace("-", "−"); }
+  function distName(en) { return state.lang === "bn" ? (DIST_BN[en] || en || "") : (en || ""); }
+  function normDigits(s) { return String(s).replace(/[০-৯]/g, function (d) { return "০১২৩৪৫৬৭৮৯".indexOf(d); }); }
+  function normPhone(s) { return normDigits(s).replace(/[\s\-()]/g, ""); }
+  function phoneOk(s) { return /^\+?\d{8,15}$/.test(s); }
+  function nowIso() { return new Date().toISOString(); }
+  function newKey() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  /* dates are plain YYYY-MM-DD strings; day counts use UTC so daylight saving never shifts them */
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function ymdOf(dt) { return dt.getFullYear() + "-" + pad2(dt.getMonth() + 1) + "-" + pad2(dt.getDate()); }
+  function todayStr() { return ymdOf(new Date()); }
+  function validYmd(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s)) && !isNaN(utcDay(s)); }
+  function utcDay(ymd) { var p = String(ymd).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5; }
+  function daysBetween(a, b) { return Math.round(utcDay(b) - utcDay(a)); }
+  function addMonths(ymd, n) {
+    var p = ymd.split("-"), d = +p[2];
+    var first = new Date(+p[0], +p[1] - 1 + n, 1);
+    var lastDay = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    return first.getFullYear() + "-" + pad2(first.getMonth() + 1) + "-" + pad2(Math.min(d, lastDay));
+  }
+  function fmtDate(ymd, opts) {
+    return new Date(ymd + "T00:00:00").toLocaleDateString(state.lang === "bn" ? "bn-BD" : "en-GB", opts);
+  }
+  var FULLD = { day: "numeric", month: "long", year: "numeric" };
+
+  function h(tag, props) {
+    var el = document.createElement(tag);
+    if (props) {
+      Object.keys(props).forEach(function (k) {
+        var v = props[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === "class") el.className = v;
+        else if (k.indexOf("on") === 0) el.addEventListener(k.slice(2), v);
+        else el.setAttribute(k, v === true ? "" : v);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c === null || c === undefined || c === false) continue;
+      if (Array.isArray(c)) { c.forEach(function (x) { if (x !== null && x !== undefined && x !== false) el.append(x.nodeType ? x : document.createTextNode(String(x))); }); continue; }
+      el.append(c.nodeType ? c : document.createTextNode(String(c)));
+    }
+    return el;
+  }
+  function pill(text, kind) { return h("span", { class: "pill" + (kind ? " " + kind : "") }, text); }
+
+  function timeAgo(iso) {
+    var ms = Date.parse(iso);
+    if (isNaN(ms)) return "";
+    var m = Math.floor((Date.now() - ms) / 60000);
+    if (m < 1) return t("ago0");
+    if (m < 60) return t("agoM", { n: nf(m) });
+    var hr = Math.floor(m / 60);
+    if (hr < 24) return t("agoH", { n: nf(hr) });
+    return t("agoD", { n: nf(Math.floor(hr / 24)) });
+  }
+
+  var toastTimer;
+  function toast(msg, bad) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.className = "toast" + (bad ? " bad" : "");
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 5000);
+  }
+  function writeErr(e) {
+    var c = e && e.code;
+    if (c === "invalid_argument" || c === "not_granted") return t("wErrPerm");
+    if (c === "quota_exceeded") return t("wErrQuota");
+    return t("wErrGen");
+  }
+  function copyText(text, srcEl, btn, label) {
+    var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = label; }, 2000); };
+    var fallback = function () {
+      try {
+        if (!srcEl) throw new Error("none");
+        var r = document.createRange(); r.selectNodeContents(srcEl);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        done(t("picked"));
+      } catch (e) { done(t("copyFail")); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(t("copied")); }, fallback);
+    } else { fallback(); }
+  }
+
+  /* ---- write layer: one doc per person, writes queued per document ---- */
+  var wq = {};
+  function docUpdate(path, fn) {
+    var prev = wq[path] || Promise.resolve();
+    var run = prev.then(function () {
+      var p = path.split("/");
+      if (!state.db || !state.loaded[p[0]]) throw { code: "unavailable" };
+      var cur = state.raw[p[0]] && state.raw[p[0]][p[1]];
+      var next = fn(cur ? JSON.parse(JSON.stringify(cur)) : null);
+      var ref = state.db.doc(path);
+      if (next === null) return cur ? ref.delete() : undefined;
+      return ref.set(next);
+    });
+    wq[path] = run.catch(function () {});
+    return run;
+  }
+  function putItem(coll, uid, key, val) {
+    return docUpdate(coll + "/" + uid, function (cur) {
+      var doc = cur || {}, items = doc.items || {};
+      if (val === null) delete items[key]; else items[key] = val;
+      if (!Object.keys(items).length) return null;
+      doc.items = items; doc.updatedAt = nowIso();
+      return doc;
+    });
+  }
+  function setFlag(uid, patch) {
+    return docUpdate("flags/" + uid, function (cur) {
+      var f = cur || {};
+      Object.keys(patch).forEach(function (k) { if (patch[k] === null) delete f[k]; else f[k] = patch[k]; });
+      f.updatedAt = nowIso(); f.by = state.uid || "";
+      return f;
+    });
+  }
+  function logAdmin(action, target, label) {
+    if (!state.canEdit || !state.db) return Promise.resolve();
+    return state.db.collection("adminLog").add({ at: nowIso(), by: state.uid || "", action: action, target: String(target || ""), label: String(label || "").slice(0, 120) }).catch(function () {});
+  }
+
+  /* ---- identity and flags ---- */
+  function flagOf(uid) { return state.raw.flags[uid] || {}; }
+  function isBlocked(uid) { return !!flagOf(uid).blocked; }
+  function isMine(it) { return !!(state.uid && it.uid === state.uid); }
+  function meBlocked() { return !!(state.uid && isBlocked(state.uid)); }
+  function shown(it) { return !isBlocked(it.uid) || isMine(it) || state.canEdit; }
+  function canPost() { return !!(state.uid && state.db && state.canWrite !== false && !meBlocked()); }
+  function myDonor() { return state.uid ? (state.donors.filter(function (d) { return d.uid === state.uid; })[0] || null) : null; }
+  function myVol() { return state.uid ? (state.volunteers.filter(function (v) { return v.uid === state.uid; })[0] || null) : null; }
+  function reqStatus(r) { return r.status || (r.done ? "done" : "pending"); }
+  function isOpen(r) { var s = reqStatus(r); return s === "pending" || s === "accepted"; }
+  function volPublic(v) { return !!flagOf(v.uid).volApproved && v.active !== false && !isBlocked(v.uid); }
+  function stripItem(it) { var o = {}; Object.keys(it).forEach(function (k) { if (k !== "key" && k !== "uid" && k !== "id") o[k] = it[k]; }); return o; }
+  function findHosp(id) { return state.hospitals.filter(function (y) { return y.id === id; })[0] || null; }
+
+  /* ---- reports ---- */
+  function tkey(kind, uid, key) { return kind + "|" + uid + "|" + (key || ""); }
+  function rebuildReports() {
+    var agg = {};
+    state.reportItems.forEach(function (r) {
+      var a = agg[r.key] || (agg[r.key] = { k: r.key, n: 0, by: [], kind: r.kind, tuid: r.tuid, tkey: r.tkey, label: r.label, at: r.at });
+      a.n++; a.by.push(r.uid);
+    });
+    state.repAgg = agg;
+  }
+  function repCount(kind, uid, key) { if (!state.canEdit) return 0; var a = state.repAgg[tkey(kind, uid, key)]; return a ? a.n : 0; }
+  function iReported(k) { var d = state.uid && state.raw.reports[state.uid]; return !!(d && d.items && d.items[k]); }
+  function findTarget(kind, uid, key) {
+    if (kind === "request") return state.requests.filter(function (r) { return r.uid === uid && r.key === key; })[0] || null;
+    if (kind === "camp") return state.camps.filter(function (r) { return r.uid === uid && r.key === key; })[0] || null;
+    if (kind === "donor") return state.donors.filter(function (r) { return r.uid === uid; })[0] || null;
+    if (kind === "volunteer") return state.volunteers.filter(function (r) { return r.uid === uid; })[0] || null;
+    return null;
+  }
+
+  /* ---- derive arrays from raw snapshots ---- */
+  function flatten(map) {
+    var out = [];
+    Object.keys(map).forEach(function (uid) {
+      var items = (map[uid] && map[uid].items) || {};
+      Object.keys(items).forEach(function (k) {
+        var it = items[k];
+        if (it && typeof it === "object") out.push(Object.assign({}, it, { key: k, uid: uid, id: uid + "~" + k }));
+      });
+    });
+    return out;
+  }
+  function byCreated(a, b) { return String(b.createdAt || b.at || "").localeCompare(String(a.createdAt || a.at || "")); }
+  function derive(name) {
+    var raw = state.raw[name], ids = Object.keys(raw);
+    var plain = function (withUid) { return ids.map(function (id) { return Object.assign({}, raw[id], withUid ? { id: id, uid: id } : { id: id }); }).sort(byCreated); };
+    if (name === "hospitals") state.hospitals = plain(false);
+    else if (name === "donors") state.donors = plain(true);
+    else if (name === "volunteers") state.volunteers = plain(true);
+    else if (name === "requests") state.requests = flatten(raw).sort(byCreated);
+    else if (name === "camps") state.camps = flatten(raw);
+    else if (name === "campRegs") state.regs = flatten(raw);
+    else if (name === "reports") { state.reportItems = flatten(raw); rebuildReports(); }
+    else if (name === "adminLog") state.logs = plain(false).sort(function (a, b) { return String(b.at || "").localeCompare(String(a.at || "")); });
+  }
+
+  /* ---- next-donation countdown ----
+     Intervals follow the Bangladeshi blood-bank guidance we checked: men 4 months, women 6 months.
+     The public donor record keeps only the resulting number of months (gap), never the gender itself.
+     When it is not known we use the longer one. This is only a time count, never permission to donate. */
+  function intervalMonths(d) { return d.gap === 4 ? 4 : d.gap === 6 ? 6 : (d.gender === "male" ? 4 : 6); }
+  function donorState(d) {
+    var months = intervalMonths(d);
+    if (!d.last || !validYmd(d.last)) return { kind: "never", months: months };
+    var next = addMonths(d.last, months), left = daysBetween(todayStr(), next), total = daysBetween(d.last, next);
+    if (left > 0) return { kind: "rest", months: months, next: next, left: left, total: total, done: Math.max(0, total - left) };
+    return { kind: "due", months: months, next: next, left: 0, total: total, done: total };
+  }
+  function donorReady(d) { return d.available !== false && donorState(d).kind !== "rest" && !isBlocked(d.uid); }
+
+  /* ---- nearby (by the area the person picks, never by GPS) ---- */
+  function nearScore(x) {
+    if (!state.area.dist || x.district !== state.area.dist) return 0;
+    return state.area.upz && x.upazila === state.area.upz ? 3 : 1;
+  }
+
+  /* ---- quotes ---- */
+  function quoteText(i) { var q = QUOTES[i]; return q.e + " " + (state.lang === "bn" ? q.bn : q.en); }
+  function quoteIdx(slot) { if (state.qi[slot] === undefined) state.qi[slot] = Math.floor(Math.random() * QUOTES.length); return state.qi[slot]; }
+  function rotateQuote(slot) {
+    var cur = quoteIdx(slot), i = cur;
+    while (i === cur && QUOTES.length > 1) i = Math.floor(Math.random() * QUOTES.length);
+    state.qi[slot] = i;
+    (state.qEls[slot] || []).forEach(function (p) { if (p.isConnected) p.textContent = quoteText(i); });
+  }
+  function quoteCard(slot, cls) {
+    var p = h("p", null, quoteText(quoteIdx(slot)));
+    (state.qEls[slot] = state.qEls[slot] || []).push(p);
+    var b = h("button", { class: "btn small", type: "button" }, t("nextQuote"));
+    b.addEventListener("click", function () { rotateQuote(slot); });
+    return h("div", { class: "quote " + (cls || "") }, p, b);
+  }
+
+
+  /* ===== small building blocks ===== */
+  function upzList(d) { return UPZ[d] || []; }
+  function upzName(d, en) {
+    if (!en) return "";
+    var hit = upzList(d).filter(function (x) { return x[0] === en; })[0];
+    return hit ? (state.lang === "bn" ? hit[1] : hit[0]) : en;
+  }
+  function whereLine(x) {
+    return [x.address, upzName(x.district, x.upazila), x.area, distName(x.district)].filter(Boolean).join(", ");
+  }
+  function hospName(x) { return state.lang === "bn" ? (x.nameBn || x.name || "") : (x.name || x.nameBn || ""); }
+  function reqHosp(r) { var x = r.hospitalId ? findHosp(r.hospitalId) : null; return x ? hospName(x) : (r.hospital || ""); }
+  function mapLink(name, dist, url) {
+    var href = url && /^https:\/\//i.test(url) ? url : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + ", " + (dist || "") + ", Bangladesh");
+    return h("a", { class: "btn small", href: href, target: "_blank", rel: "noopener" }, t("showMap"));
+  }
+
+  function btn(label, fn, cls) {
+    var b = h("button", { class: "btn small" + (cls ? " " + cls : ""), type: "button" }, label);
+    b.addEventListener("click", fn);
+    return b;
+  }
+  function actBtn(label, fn, cls) {
+    var b = h("button", { class: "btn small" + (cls ? " " + cls : ""), type: "button" }, label);
+    b.addEventListener("click", function () {
+      b.disabled = true;
+      Promise.resolve().then(fn).catch(function (e) { toast(writeErr(e), true); }).then(function () { b.disabled = false; });
+    });
+    return b;
+  }
+  function twoStep(label, sure, fn) {
+    var b = h("button", { class: "btn small", type: "button" }, label), armed = false, timer;
+    function reset() { armed = false; b.textContent = label; b.classList.remove("danger"); }
+    b.addEventListener("click", function () {
+      if (!armed) { armed = true; b.textContent = sure || t("sure"); b.classList.add("danger"); timer = setTimeout(reset, 4000); return; }
+      clearTimeout(timer); b.disabled = true;
+      Promise.resolve().then(fn).catch(function (e) { toast(writeErr(e), true); }).then(function () { b.disabled = false; reset(); });
+    });
+    return b;
+  }
+
+  function contactRow(key, name, phone, always, note) {
+    var show = always || state.revealed[key];
+    if (!phone) return name ? h("div", { class: "contact" }, h("span", { class: "who" }, name)) : null;
+    if (!show) {
+      var rb = h("button", { class: "btn small", type: "button" }, t("showNum"));
+      rb.addEventListener("click", function () { state.revealed[key] = true; render(); });
+      return h("div", { class: "contact" }, h("span", { class: "who" }, name || ""), rb);
+    }
+    var num = h("span", { class: "num" }, phone);
+    var cb = h("button", { class: "btn small", type: "button" }, t("copy"));
+    cb.addEventListener("click", function () { copyText(phone, num, cb, t("copy")); });
+    return h("div", { class: "contact" },
+      h("span", { class: "who" }, name || ""), num,
+      phoneOk(phone) ? [cb, h("a", { class: "call", href: "tel:" + phone }, t("call"))] : null,
+      note ? pill(note, "quiet") : null);
+  }
+
+  function pageUrl() { try { return location.href.split("#")[0]; } catch (e) { return ""; } }
+  function shareRow(r) {
+    var text = t("shareText", { g: gl(r.group), h: reqHosp(r), d: distName(r.district) + (r.area ? ", " + r.area : ""), b: r.bags || 1, name: r.name || "", phone: r.phone || "", url: pageUrl() });
+    var wa = h("a", { class: "btn small", href: "https://wa.me/?text=" + encodeURIComponent(text), target: "_blank", rel: "noopener" }, t("shareWa"));
+    var fb = h("a", { class: "btn small", href: "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pageUrl()) + "&quote=" + encodeURIComponent(text), target: "_blank", rel: "noopener" }, t("shareFb"));
+    var cp = h("button", { class: "btn small", type: "button" }, t("shareCopy"));
+    cp.addEventListener("click", function () { copyText(text, null, cp, t("shareCopy")); });
+    return h("div", { class: "share" }, h("span", null, t("shareLabel")), wa, fb, cp);
+  }
+
+  /* ---- next-donation countdown block ---- */
+  function cdBlock(d, own) {
+    var ds = donorState(d);
+    var box = h("div", { class: "cd" + (ds.kind === "due" ? " due" : "") });
+    if (ds.kind === "never") {
+      box.append(h("p", { class: "cd-main" }, t("cdNever")), h("p", { class: "hint" }, t("cdNeverNote")));
+      return box;
+    }
+    box.append(h("p", { class: "hint" }, t("cdLast", { d: fmtDate(d.last, FULLD) })));
+    if (ds.kind === "rest") {
+      box.append(h("p", { class: "cd-main" }, t("cdNext", { d: fmtDate(ds.next, FULLD) }) + " · " + t("cdLeft", { n: nf(ds.left) })));
+      var pct = Math.min(100, Math.round(ds.done * 100 / ds.total));
+      var bar = h("div", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct), "aria-label": t("cdBar") }, h("i"));
+      bar.firstChild.style.width = pct + "%";
+      box.append(bar);
+    } else {
+      box.append(h("p", { class: "cd-main" }, t("cdDue")));
+    }
+    if (own) box.append(h("p", { class: "hint" }, t("cdGap", { n: nf(ds.months) }) + " " + t("cdNote")));
+    return box;
+  }
+
+  /* ---- report / admin helpers ---- */
+  function reportBtn(kind, it, label) {
+    var k = tkey(kind, it.uid, it.key);
+    if (isMine(it) || state.canEdit || !canPost()) return null;
+    if (iReported(k)) return pill(t("reported"), "quiet");
+    return actBtn(t("report"), function () {
+      return putItem("reports", state.uid, k, { kind: kind, tuid: it.uid, tkey: it.key || "", label: String(label || "").slice(0, 80), at: nowIso() }).then(function () { toast(t("okReport")); });
+    });
+  }
+  function reportParts(kind, it, label) {
+    var parts = [], n = repCount(kind, it.uid, it.key);
+    if (state.canEdit && n > 0) {
+      parts.push(pill(t("reportN", { n: nf(n) }), "bad"));
+      parts.push(actBtn(t("clearReports"), function () { return dismissReports(tkey(kind, it.uid, it.key)); }));
+    } else { var b = reportBtn(kind, it, label); if (b) parts.push(b); }
+    return parts;
+  }
+  function dismissReports(k) {
+    var holders = state.reportItems.filter(function (r) { return r.key === k; }).map(function (r) { return r.uid; });
+    var chain = Promise.resolve();
+    holders.forEach(function (uid) { chain = chain.then(function () { return putItem("reports", uid, k, null); }); });
+    return chain.then(function () { return logAdmin("reports_dismiss", k, ""); });
+  }
+  /* the private record (priv/<uid>) holds phone numbers, age and gender; only its owner and admins can read it */
+  function dropPriv(uid, which) {
+    return docUpdate("priv/" + uid, function (cur) {
+      if (!cur) return null;
+      delete cur[which];
+      if (which === "donor") { delete cur.age; delete cur.gender; }
+      return (cur.donor || cur.volunteer) ? cur : null;
+    });
+  }
+  function deleteDonor(uid) { return docUpdate("donors/" + uid, function () { return null; }).then(function () { return dropPriv(uid, "donor"); }); }
+  function deleteVol(uid) { return docUpdate("volunteers/" + uid, function () { return null; }).then(function () { return dropPriv(uid, "volunteer"); }); }
+  function deleteTarget(kind, uid, key) {
+    if (kind === "request") return putItem("requests", uid, key, null);
+    if (kind === "camp") return putItem("camps", uid, key, null);
+    if (kind === "donor") return deleteDonor(uid);
+    if (kind === "volunteer") return deleteVol(uid);
+    return Promise.resolve();
+  }
+  function blockBtn(uid, label) {
+    var f = flagOf(uid);
+    return actBtn(f.blocked ? t("unblock") : t("block"), function () {
+      var on = !f.blocked;
+      return setFlag(uid, { blocked: on, blockedAt: on ? nowIso() : null }).then(function () { return logAdmin(on ? "block" : "unblock", "users/" + uid, label); });
+    });
+  }
+  function markGave(d) {
+    return docUpdate("donors/" + d.uid, function (cur) {
+      cur = cur || {};
+      cur.count = (Number(cur.count) || 0) + 1; cur.last = todayStr(); cur.updatedAt = nowIso();
+      return cur;
+    }).then(function () { toast(t("okGave")); });
+  }
+  function approveVol(v, on) {
+    var ph = (state.raw.priv[v.uid] || {}).volunteer || "";
+    var patch = on ? { volApproved: true, volApprovedAt: nowIso(), volPhone: ph || null } : { volApproved: false, volApprovedAt: null, volPhone: null };
+    return setFlag(v.uid, patch).then(function () { return logAdmin(on ? "vol_approve" : "vol_unapprove", "volunteers/" + v.uid, v.name); });
+  }
+
+  /* ===== manage rows ===== */
+  function reqManage(r) {
+    var mine = isMine(r), adm = state.canEdit, st = reqStatus(r), parts = [], viaAdmin = adm && !mine;
+    var lbl = reqHosp(r) + " " + gl(r.group);
+    function setSt(s) {
+      var it = Object.assign(stripItem(r), { status: s, statusAt: nowIso(), statusBy: viaAdmin ? "admin" : "owner" });
+      delete it.done;
+      return putItem("requests", r.uid, r.key, it).then(function () { if (viaAdmin) return logAdmin("request_" + s, "requests/" + r.uid + "/" + r.key, lbl); });
+    }
+    if (mine || adm) {
+      if (st === "pending") parts.push(actBtn(t("markAccepted"), function () { return setSt("accepted"); }));
+      if (st === "pending" || st === "accepted") {
+        parts.push(actBtn(t("markDone"), function () { return setSt("done"); }));
+        parts.push(twoStep(t("cancelReq"), t("sure"), function () { return setSt("cancelled").then(function () { toast(t("okCancel")); }); }));
+      } else parts.push(actBtn(t("reopen"), function () { return setSt("pending"); }));
+      parts.push(twoStep(t("del"), t("sure"), function () {
+        return putItem("requests", r.uid, r.key, null).then(function () { if (viaAdmin) return logAdmin("request_delete", "requests/" + r.uid + "/" + r.key, lbl); });
+      }));
+    }
+    if (adm && !mine) parts.push(blockBtn(r.uid, r.name || ""));
+    parts = parts.concat(reportParts("request", r, lbl));
+    return parts.length ? h("div", { class: "manage" }, parts) : null;
+  }
+  function donManage(d) {
+    var own = isMine(d), adm = state.canEdit, fl = flagOf(d.uid), parts = [];
+    if (own) {
+      parts.push(btn(t("editProfile"), function () { openDonorForm(); }));
+      parts.push(actBtn(d.available === false ? t("setAvail") : t("setUnavail"), function () {
+        return docUpdate("donors/" + d.uid, function (cur) { cur = cur || {}; cur.available = d.available === false; cur.updatedAt = nowIso(); return cur; });
+      }));
+      parts.push(twoStep(t("gaveToday"), t("sure"), function () { return markGave(d); }));
+      parts.push(twoStep(t("closeAcct"), t("sure"), function () { return deleteDonor(d.uid).then(function () { toast(t("closed")); }); }));
+    }
+    if (adm) {
+      parts.push(actBtn(fl.donorVerified ? t("unverifyDonor") : t("verifyDonor"), function () {
+        var on = !fl.donorVerified;
+        return setFlag(d.uid, { donorVerified: on, donorVerifiedAt: on ? nowIso() : null }).then(function () { return logAdmin(on ? "donor_verify" : "donor_unverify", "donors/" + d.uid, d.name); });
+      }));
+      if (!own) {
+        parts.push(blockBtn(d.uid, d.name));
+        parts.push(twoStep(t("del"), t("sure"), function () { return deleteDonor(d.uid).then(function () { return logAdmin("donor_delete", "donors/" + d.uid, d.name); }); }));
+      }
+    }
+    parts = parts.concat(reportParts("donor", d, d.name));
+    return parts.length ? h("div", { class: "manage" }, parts) : null;
+  }
+  function volManage(v) {
+    var own = isMine(v), adm = state.canEdit, fl = flagOf(v.uid), parts = [];
+    if (own) {
+      parts.push(btn(t("editProfile"), function () { openVolForm(); }));
+      parts.push(actBtn(v.active === false ? t("setActive") : t("setInactive"), function () {
+        return docUpdate("volunteers/" + v.uid, function (cur) { cur = cur || {}; cur.active = v.active === false; cur.updatedAt = nowIso(); return cur; });
+      }));
+      parts.push(twoStep(t("closeAcct"), t("sure"), function () { return deleteVol(v.uid).then(function () { toast(t("closedVol")); }); }));
+    }
+    if (adm) {
+      parts.push(actBtn(fl.volApproved ? t("unapprove") : t("approve"), function () { return approveVol(v, !fl.volApproved); }));
+      if (!own) {
+        parts.push(blockBtn(v.uid, v.name));
+        parts.push(twoStep(t("del"), t("sure"), function () { return deleteVol(v.uid).then(function () { return logAdmin("vol_delete", "volunteers/" + v.uid, v.name); }); }));
+      }
+    }
+    parts = parts.concat(reportParts("volunteer", v, v.name));
+    return parts.length ? h("div", { class: "manage" }, parts) : null;
+  }
+  function campManage(c) {
+    var own = isMine(c), adm = state.canEdit, parts = [];
+    if (own || adm) {
+      parts.push(twoStep(t("del"), t("sure"), function () {
+        return putItem("camps", c.uid, c.key, null).then(function () { if (adm && !own) return logAdmin("camp_delete", "camps/" + c.uid + "/" + c.key, c.title); });
+      }));
+    }
+    if (adm && !own) parts.push(blockBtn(c.uid, c.org || c.title));
+    parts = parts.concat(reportParts("camp", c, c.title));
+    return parts.length ? h("div", { class: "manage" }, parts) : null;
+  }
+  function hospManage(c) {
+    if (!state.canEdit) return null;
+    return h("div", { class: "manage" },
+      actBtn(c.verified ? t("unverify") : t("markVerified"), function () {
+        var on = !c.verified;
+        return state.db.doc("hospitals/" + c.id).update({ verified: on }).then(function () { return logAdmin(on ? "hospital_verify" : "hospital_unverify", "hospitals/" + c.id, c.name); });
+      }),
+      btn(t("edit"), function () { editHospital(c); }),
+      twoStep(t("del"), t("sure"), function () {
+        return state.db.doc("hospitals/" + c.id).delete().then(function () { return logAdmin("hospital_delete", "hospitals/" + c.id, c.name); });
+      }));
+  }
+
+  /* ===== cards ===== */
+  function nearPill(x) {
+    var n = nearScore(x);
+    return n >= 1 ? pill(t(n >= 3 ? "inMyUpz" : "inMyDist"), "quiet") : null;
+  }
+  function reqCard(r) {
+    var st = reqStatus(r), open = isOpen(r), urgent = r.urgency === "urgent" && open;
+    var key = "req~" + r.id, hd = r.hospitalId ? findHosp(r.hospitalId) : null;
+    var bits = [r.detail ? t("detailLine", { x: r.detail }) : "", r.patient ? t("patientLine", { x: r.patient }) : ""].filter(Boolean);
+    return h("article", { class: "card" + (open ? "" : " done") + (urgent ? " urgent" : "") + (repCount("request", r.uid, r.key) ? " flag" : "") },
+      h("div", { class: "badge", role: "img", "aria-label": t("groupLabel") + " " + gl(r.group) }, gl(r.group)),
+      h("div", { class: "body" },
+        h("h3", null, reqHosp(r)),
+        h("p", { class: "where" }, whereLine(r)),
+        h("div", { class: "pills" },
+          st === "done" ? pill(t("done"), "ok") : null,
+          st === "cancelled" ? pill(t("cancelledPill"), "bad") : null,
+          st === "accepted" ? pill(t("accepted"), "ok") : null,
+          st === "pending" ? pill(t("pendingPill"), "warn") : null,
+          open && S.bn[r.urgency + "Pill"] ? pill(t(r.urgency + "Pill"), urgent ? "hot" : "") : null,
+          pill(t("bagPill", { n: nf(r.bags || 1) })),
+          r.neededBy && validYmd(r.neededBy) ? pill(t("needByPill", { d: fmtDate(r.neededBy, { day: "numeric", month: "short" }) })) : null,
+          nearPill(r),
+          isMine(r) ? pill(t("youPill"), "quiet") : null,
+          state.canEdit && isBlocked(r.uid) ? pill(t("blockedPill"), "bad") : null,
+          pill(timeAgo(r.createdAt), "quiet")),
+        bits.length ? h("p", { class: "note" }, bits.join(" · ")) : null,
+        r.note ? h("p", { class: "note" }, r.note) : null,
+        contactRow(key, r.name, r.phone, isMine(r) || state.canEdit),
+        open ? shareRow(r) : null,
+        open ? h("div", { class: "share" }, mapLink(reqHosp(r), r.district, hd && hd.mapUrl)) : null,
+        reqManage(r))
+    );
+  }
+  function donCard(d) {
+    var own = isMine(d), adm = state.canEdit, fl = flagOf(d.uid), ds = donorState(d), key = "don~" + d.id;
+    var pv = (own || adm) ? (state.raw.priv[d.uid] || {}) : {};
+    var phone = d.phone || pv.donor || "";
+    var pills = [];
+    if (d.available === false) pills.push(pill(t("unavail"), "warn"));
+    else if (ds.kind === "rest") pills.push(pill(t("cdRest", { n: nf(ds.left) }), "warn"));
+    else pills.push(pill(t("cdReady"), "ok"));
+    if (ds.kind === "never") pills.push(pill(t("cdNeverPill")));
+    if (fl.donorVerified) pills.push(pill(t("verifiedDonor"), "ok"));
+    if (Number(d.count) > 0) pills.push(pill(t("countPill", { n: nf(d.count) })));
+    pills.push(nearPill(d));
+    if (own) pills.push(pill(t("youPill"), "quiet"));
+    if (pv.age || pv.gender) pills.push(pill([pv.age ? t("agePill", { n: nf(pv.age) }) : "", S.bn["g_" + pv.gender] ? t("g_" + pv.gender) : ""].filter(Boolean).join(" · "), "quiet"));
+    if (adm && isBlocked(d.uid)) pills.push(pill(t("blockedPill"), "bad"));
+    var contact;
+    if (phone) contact = contactRow(key, "", phone, own || adm, d.phone ? "" : t("phoneHiddenNote"));
+    else contact = h("div", { class: "contact" }, h("span", { class: "hint" }, t("phoneHidden")),
+      canPost() && !own ? btn(t("needBloodBtn"), function () { goTab("requests", true); }) : null);
+    return h("article", { class: "card" + (repCount("donor", d.uid, "") ? " flag" : "") },
+      h("div", { class: "badge", role: "img", "aria-label": t("groupLabel") + " " + gl(d.group) }, gl(d.group)),
+      h("div", { class: "body" },
+        h("h3", null, d.name || ""),
+        h("p", { class: "where" }, whereLine(d)),
+        h("div", { class: "pills" }, pills),
+        cdBlock(d, own),
+        d.note ? h("p", { class: "note" }, d.note) : null,
+        contact,
+        donManage(d))
+    );
+  }
+  function campCard(c) {
+    var tdy = todayStr(), past = c.date < tdy, isToday = c.date === tdy, key = "camp~" + c.id;
+    var regs = state.regs.filter(function (r) { return r.key === c.id && !isBlocked(r.uid); });
+    var mineReg = regs.filter(function (r) { return r.uid === state.uid; })[0];
+    var dayEl = c.date ? nf(new Date(c.date + "T00:00:00").getDate()) : "";
+    var monEl = c.date ? fmtDate(c.date, { month: "short" }) : "";
+    var regParts = [];
+    if (!past && canPost()) {
+      if (mineReg) regParts.push(actBtn(t("regCancel"), function () { return putItem("campRegs", state.uid, c.id, null); }));
+      else regParts.push(btn(t("regCamp"), function () { openRegForm(c); }));
+    }
+    var names = (isMine(c) || state.canEdit) && regs.length
+      ? h("details", { class: "note" }, h("summary", null, t("regNames", { n: nf(regs.length) })), h("ul", null, regs.map(function (r) { return h("li", null, (r.name || "") + (r.group ? " (" + gl(r.group) + ")" : "")); })))
+      : null;
+    return h("article", { class: "card" + (past ? " done" : "") + (repCount("camp", c.uid, c.key) ? " flag" : "") },
+      h("div", { class: "badge cal" }, dayEl, h("small", null, monEl)),
+      h("div", { class: "body" },
+        h("h3", null, c.title || ""),
+        h("p", { class: "where" }, (c.place || "") + (c.place ? ", " : "") + distName(c.district)),
+        h("div", { class: "pills" },
+          isToday ? pill(t("today2"), "hot") : null,
+          past ? pill(t("over"), "warn") : null,
+          c.time ? pill(c.time) : null,
+          c.org ? pill(t("by", { o: c.org }), "quiet") : null,
+          state.loaded.campRegs ? pill(t("regCount", { n: nf(regs.length) }), "quiet") : null,
+          mineReg ? pill(t("regMine"), "ok") : null,
+          nearPill(c),
+          state.canEdit && isBlocked(c.uid) ? pill(t("blockedPill"), "bad") : null),
+        c.note ? h("p", { class: "note" }, c.note) : null,
+        c.phone ? contactRow(key, "", c.phone, isMine(c) || state.canEdit) : null,
+        regParts.length ? h("div", { class: "manage" }, regParts) : null,
+        names,
+        campManage(c))
+    );
+  }
+  function hospCard(c) {
+    var showPhone = c.phone && (c.verified || state.canEdit);
+    return h("article", { class: "card" },
+      h("div", { class: "badge", "aria-hidden": "true" }, t("hBadge")),
+      h("div", { class: "body" },
+        h("h3", null, hospName(c)),
+        h("p", { class: "where" }, whereLine(c)),
+        h("div", { class: "pills" },
+          pill(t("kind_" + (c.kind || "hospital"))),
+          c.sector ? pill(t("sec_" + c.sector)) : null,
+          c.verified ? pill(t("verifiedPill"), "ok") : pill(t("unverifiedPill"), "warn")),
+        c.note ? h("p", { class: "note" }, c.note) : null,
+        showPhone ? contactRow("hosp~" + c.id, "", c.phone, true, c.verified ? "" : t("phoneUnverified")) : null,
+        h("div", { class: "share" }, mapLink(c.name || c.nameBn || "", c.district, c.mapUrl)),
+        hospManage(c))
+    );
+  }
+  function volCard(v) {
+    var own = isMine(v), adm = state.canEdit, fl = flagOf(v.uid), approved = !!fl.volApproved;
+    var phone = approved ? (fl.volPhone || "") : ((own || adm) ? ((state.raw.priv[v.uid] || {}).volunteer || "") : "");
+    return h("article", { class: "card" + (repCount("volunteer", v.uid, "") ? " flag" : "") },
+      h("div", { class: "badge", role: "img", "aria-label": t("tVol") }, t("vBadge")),
+      h("div", { class: "body" },
+        h("h3", null, v.name || ""),
+        h("p", { class: "where" }, [upzName(v.district, v.upazila), v.area, distName(v.district)].filter(Boolean).join(", ")),
+        h("div", { class: "pills" },
+          S.bn["role_" + v.role] ? pill(t("role_" + v.role), "ok") : null,
+          approved ? pill(t("volApproved"), "ok") : pill(t("volPending"), "warn"),
+          v.active === false ? pill(t("volInactive"), "warn") : null,
+          nearPill(v),
+          own ? pill(t("youPill"), "quiet") : null,
+          adm && isBlocked(v.uid) ? pill(t("blockedPill"), "bad") : null),
+        v.note ? h("p", { class: "note" }, v.note) : null,
+        phone ? contactRow("vol~" + v.id, "", phone, own || adm, approved ? "" : t("phoneHiddenNote")) : null,
+        volManage(v))
+    );
+  }
+
+
+  /* ===== filtering ===== */
+  function matchesQuery(x, tab, q) {
+    var hay = [x.area, x.hospital, tab === "requests" ? reqHosp(x) : "", x.title, x.place, x.org, x.name, x.nameBn, x.address, x.detail, x.patient, x.district, DIST_BN[x.district], x.upazila, upzName(x.district, x.upazila)].join(" ").toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+  function inDiv(distEn) {
+    if (!state.div) return true;
+    var dv = DIVS.filter(function (x) { return x.en === state.div; })[0];
+    return !!dv && dv.d.some(function (p) { return p[0] === distEn; });
+  }
+  function flaggedItem(tab, x) {
+    if (tab === "requests") return repCount("request", x.uid, x.key) > 0;
+    if (tab === "camps") return repCount("camp", x.uid, x.key) > 0;
+    if (tab === "donors") return repCount("donor", x.uid, "") > 0;
+    if (tab === "volunteers") return repCount("volunteer", x.uid, "") > 0;
+    return false;
+  }
+  function visibleItems(tab) {
+    var q = state.q.trim().toLowerCase(), now = Date.now();
+    var items = (state[tab] || []).filter(function (x) {
+      if (tab !== "hospitals" && !shown(x)) return false;
+      if (tab === "requests") {
+        var st = reqStatus(x);
+        if (state.mine) { if (!isMine(x)) return false; }
+        else {
+          if (st === "cancelled" && !isMine(x) && !state.canEdit) return false;
+          if (!state.showOld && !isMine(x) && now - Date.parse(x.createdAt) > OLD_DAYS * 864e5) return false;
+        }
+      }
+      if (tab === "volunteers" && !volPublic(x) && !isMine(x) && !state.canEdit) return false;
+      if (state.canEdit && state.onlyFlag && !flaggedItem(tab, x)) return false;
+      if (tab === "donors" && state.onlyAvail && !donorReady(x)) return false;
+      if (state.div && !inDiv(x.district)) return false;
+      if (state.dist && x.district !== state.dist) return false;
+      if (state.upz && x.upazila !== state.upz) return false;
+      if (tab === "hospitals" && state.kind && (x.kind || "hospital") !== state.kind) return false;
+      if (state.group && (tab === "requests" || tab === "donors")) {
+        if (tab === "requests" || !state.compat) { if (x.group !== state.group) return false; }
+        else if ((COMPAT[state.group] || []).indexOf(x.group) < 0) return false;
+      }
+      if (q && !matchesQuery(x, tab, q)) return false;
+      return true;
+    });
+    return sortItems(tab, items);
+  }
+  function sortItems(tab, items) {
+    var a = items.slice(), nearOn = !!(state.near && state.area.dist);
+    var nd = function (x, y) { return nearOn ? nearScore(y) - nearScore(x) : 0; };
+    if (tab === "requests") a.sort(function (x, y) { return (isOpen(y) ? 1 : 0) - (isOpen(x) ? 1 : 0) || nd(x, y); });
+    else if (tab === "donors") a.sort(function (x, y) { return nd(x, y) || (donorReady(y) ? 1 : 0) - (donorReady(x) ? 1 : 0); });
+    else if (tab === "volunteers") a.sort(nd);
+    else if (tab === "hospitals") a.sort(function (x, y) {
+      var ks = ["hospital", "clinic", "diagnostic"], ka = ks.indexOf(x.kind || "hospital"), kb = ks.indexOf(y.kind || "hospital");
+      if (ka !== kb) return ka - kb;
+      var ga = x.sector === "govt" ? 0 : 1, gb = y.sector === "govt" ? 0 : 1;
+      if (ga !== gb) return ga - gb;
+      return hospName(x).localeCompare(hospName(y));
+    });
+    else if (tab === "camps") a.sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; });
+    return a;
+  }
+  function countOf(tab) {
+    var wk = Date.now() - OLD_DAYS * 864e5;
+    if (tab === "requests") return state.requests.filter(function (r) { return shown(r) && isOpen(r) && Date.parse(r.createdAt) >= wk; }).length;
+    if (tab === "donors") return state.donors.filter(shown).length;
+    if (tab === "camps") return state.camps.filter(function (c) { return shown(c) && c.date >= todayStr(); }).length;
+    if (tab === "hospitals") return state.hospitals.length;
+    if (tab === "volunteers") return state.volunteers.filter(function (v) { return shown(v) && volPublic(v); }).length;
+    return 0;
+  }
+
+  /* ===== list tabs ===== */
+  var CARDS = { requests: reqCard, donors: donCard, camps: campCard, hospitals: hospCard, volunteers: volCard };
+  function goTab(tab, openF) {
+    state.tab = tab; state.notifOpen = false; closeForms(); render();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    if (!openF) return;
+    if (!canPost() && tab !== "hospitals") { toast(t(meBlocked() ? "blockedNotice" : "noWrite"), true); return; }
+    if (tab === "donors" && myDonor()) openDonorForm();
+    else if (tab === "volunteers" && myVol()) openVolForm();
+    else openForm(tab);
+  }
+  function emptyBox(tab, filtered) {
+    var tt, bb;
+    if (filtered && tab === "donors") { tt = t("emptyDonNearT"); bb = t("emptyDonNearB"); }
+    else if (filtered) { tt = t("emptyFiltT"); bb = t("emptyFiltB"); }
+    else if (tab === "requests") { tt = t("emptyReqT"); bb = t("emptyReqB"); }
+    else if (tab === "donors") { tt = t("emptyDonT"); bb = t("emptyDonB"); }
+    else if (tab === "camps") { tt = t("emptyCampT"); bb = t("emptyCampB"); }
+    else if (tab === "hospitals") { tt = t("emptyHospT"); bb = t("emptyHospB"); }
+    else { tt = t("emptyVolT"); bb = t("emptyVolB"); }
+    var box = h("div", { class: "empty" }, h("strong", null, tt), bb);
+    if (filtered && tab === "donors") box.append(h("div", { class: "actions", style: "justify-content:center;margin-top:12px" }, btn(t("needBloodBtn"), function () { goTab("requests", true); }, "primary")));
+    return box;
+  }
+  function renderList() {
+    var tab = state.tab, list = $("list"), status = $("status");
+    list.textContent = "";
+    if (state.failed[tab]) { status.textContent = t("loadFail"); return; }
+    if (!state.loaded[tab] && !state.dbMissing) { status.textContent = state.slow ? t("slow") : t("loading"); return; }
+    var items = visibleItems(tab);
+    var filtered = !!(state.group || state.div || state.dist || state.upz || state.q.trim() || state.mine || state.onlyAvail);
+    if (!items.length) { status.textContent = ""; list.append(emptyBox(tab, filtered)); return; }
+    if (tab === "requests") status.textContent = t("cReq", { n: nf(items.length) });
+    else if (tab === "donors") {
+      var total = items.reduce(function (s, d) { return s + (Number(d.count) || 0); }, 0);
+      status.textContent = t("cDon", { n: nf(items.length), m: nf(total) });
+    } else if (tab === "camps") status.textContent = t("cCamp", { n: nf(items.length) });
+    else if (tab === "hospitals") status.textContent = t("cHosp", { n: nf(items.length) });
+    else status.textContent = t("cVol", { n: nf(items.length) });
+    if (tab === "camps") {
+      var tdy = todayStr();
+      var up = items.filter(function (c) { return c.date >= tdy; });
+      var past = items.filter(function (c) { return c.date < tdy; }).reverse();
+      list.append(h("h2", { class: "sec" }, t("campsUp") + " ", h("small", null, "(" + nf(up.length) + ")")));
+      if (up.length) up.forEach(function (c) { list.append(campCard(c)); });
+      else list.append(h("div", { class: "empty" }, h("strong", null, t("emptyCampT")), t("emptyCampB")));
+      if (past.length) {
+        list.append(h("h2", { class: "sec" }, t("campsDone") + " ", h("small", null, "(" + nf(past.length) + ")")));
+        past.forEach(function (c) { list.append(campCard(c)); });
+      }
+      return;
+    }
+    items.forEach(function (it) { list.append(CARDS[tab](it)); });
+  }
+
+  /* ===== home ===== */
+  function renderHome() {
+    var box = $("homeBox");
+    box.textContent = "";
+    var vd = state.donors.filter(shown);
+    var ready = vd.filter(donorReady).length;
+    var wk = Date.now() - OLD_DAYS * 864e5;
+    var openReq = state.requests.filter(function (r) { return shown(r) && isOpen(r) && Date.parse(r.createdAt) >= wk; }).length;
+    var vols = state.volunteers.filter(function (v) { return shown(v) && volPublic(v); }).length;
+    var me = myDonor();
+    var drop = document.querySelector(".top .drop").cloneNode(true);
+    drop.setAttribute("width", "52"); drop.setAttribute("height", "52");
+    box.append(h("section", { class: "hero" },
+      drop,
+      h("h2", null, t("homeWelcome")),
+      h("p", { class: "tag" }, t("homeTag")),
+      h("p", { class: "slogan" }, t("homeSlogan")),
+      h("div", { class: "actions" },
+        btn(t("goReq"), function () { goTab("requests", true); }, "primary"),
+        btn(t(me ? "goDonList" : "goDon"), function () { goTab("donors", !me); }))));
+    box.append(quoteCard("home", "tint"));
+    if (me) {
+      box.append(h("section", { class: "panel" }, h("h2", null, t("myDonorT")), cdBlock(me, true),
+        h("div", { class: "manage" }, btn(t("editProfile"), function () { goTab("donors", true); }), btn(t("goDonList"), function () { goTab("donors"); }))));
+    }
+    var tiles = [["hmDonors", vd.length, "donors"], ["hmReady", ready, "donors"], ["hmOpen", openReq, "requests"], ["hmVol", vols, "volunteers"], ["hmHosp", state.hospitals.length, "hospitals"]];
+    box.append(h("section", { class: "panel" }, h("h2", null, t("hmTitle")),
+      h("div", { class: "stats" }, tiles.map(function (p) { return h("div", { class: "stat" }, h("strong", null, state.loaded[p[2]] ? nf(p[1]) : "–"), h("span", null, t(p[0]))); })),
+      h("p", { class: "hint" }, t("hmNote"))));
+    box.append(h("section", { class: "mot" },
+      h("h2", null, t("motTitle")), h("p", null, t("motBody")),
+      btn(t(me ? "goDonList" : "motBtn"), function () { goTab("donors", !me); }, "primary")));
+  }
+  function renderFoot() {
+    var f = $("siteFoot");
+    f.textContent = "";
+    f.append(h("p", { class: "fl1" }, t("ft1")), h("p", null, t("ft2")), quoteCard("foot", "compact"), h("p", { class: "fl3" }, t("ft3")));
+  }
+
+  /* ===== info ===== */
+  function buildInfo() {
+    var box = $("infoBox");
+    box.textContent = "";
+    function det(title, arr) {
+      return h("details", { class: "panel" }, h("summary", null, title), arr.map(function (x) { return h("p", { class: "note" }, x); }));
+    }
+    function list(title, arr) {
+      return h("section", { class: "panel" }, h("h2", null, title), h("ul", null, arr.map(function (x) { return h("li", null, x); })));
+    }
+    var rows = GROUPS.map(function (g) { return h("tr", null, h("td", null, gl(g)), h("td", null, COMPAT[g].map(gl).join(", "))); });
+    var srcs = SOURCES.map(function (s) { return h("li", null, h("a", { href: s.url, target: "_blank", rel: "noopener" }, state.lang === "bn" ? s.bn : s.en)); });
+    box.append(
+      list(t("iElig"), t("elig")),
+      list(t("iGap"), t("gap")),
+      list(t("iNo"), t("no")),
+      list(t("iBefore"), t("before")),
+      list(t("iAfter"), t("after")),
+      h("section", { class: "panel" }, h("h2", null, t("iCompat")),
+        h("div", { class: "tablewrap" }, h("table", null,
+          h("thead", null, h("tr", null, h("th", null, t("thPatient")), h("th", null, t("thFrom")))),
+          h("tbody", null, rows))),
+        h("ul", null, t("groupFacts").map(function (x) { return h("li", null, x); }))),
+      list(t("iEmerg"), t("emerg")),
+      det(t("iAbout"), t("aboutP")), det(t("iPriv"), t("privP")), det(t("iTerms"), t("termsP")),
+      h("section", { class: "panel" }, h("h2", null, t("iSources")), h("ul", { class: "sources" }, srcs), h("p", { class: "hint" }, t("iNote")))
+    );
+  }
+
+  /* ===== notifications (inside this page only; no SMS or push) ===== */
+  function buildNotifs() {
+    var out = [], me = state.uid;
+    if (!me) return out;
+    var md = myDonor(), mv = myVol(), fl = flagOf(me), wk = Date.now() - OLD_DAYS * 864e5;
+    var ms = function (x) { return Date.parse(x) || 0; };
+    if (fl.blocked) out.push({ id: "blk", at: ms(fl.blockedAt || fl.updatedAt), text: t("blockedNotice"), bad: true });
+    if (md) {
+      if (ms(md.createdAt) > Date.now() - 3 * 864e5) out.push({ id: "reg", at: ms(md.createdAt), text: t("nRegDon"), go: "donors" });
+      if (fl.donorVerified) out.push({ id: "ver", at: ms(fl.donorVerifiedAt), text: t("nVerified"), go: "donors" });
+      var ds = donorState(md);
+      if (ds.kind === "due" && md.available !== false) out.push({ id: "due", at: ms(ds.next + "T00:00:00"), text: t("cdDue"), go: "home" });
+    }
+    if (mv) {
+      if (fl.volApproved) out.push({ id: "vok", at: ms(fl.volApprovedAt), text: t("nVolOk"), go: "volunteers" });
+      else out.push({ id: "vwait", at: ms(mv.createdAt), text: t("nVolWait"), go: "volunteers" });
+    }
+    state.requests.forEach(function (r) {
+      if (!isOpen(r) && !(isMine(r) && r.statusBy === "admin")) return;
+      if (isMine(r)) {
+        if (r.statusBy === "admin") out.push({ id: "adm-" + r.id, at: ms(r.statusAt), text: t("nReqAdmin", { s: t("st_" + reqStatus(r)), g: gl(r.group) }), go: "requests" });
+        else if (isOpen(r) && ms(r.createdAt) < wk) out.push({ id: "old-" + r.id, at: ms(r.createdAt) + OLD_DAYS * 864e5, text: t("nReqOld", { g: gl(r.group), h: reqHosp(r) }), go: "requests" });
+        return;
+      }
+      if (!isOpen(r) || isBlocked(r.uid) || ms(r.createdAt) < wk || reqStatus(r) !== "pending") return;
+      if (md && donorReady(md) && md.district === r.district && (COMPAT[r.group] || []).indexOf(md.group) >= 0)
+        out.push({ id: "m-" + r.id, at: ms(r.createdAt), text: t("nReqMatch", { g: gl(r.group), h: reqHosp(r), d: distName(r.district) }), go: "requests" });
+      else if (mv && volPublic(mv) && mv.district === r.district)
+        out.push({ id: "v-" + r.id, at: ms(r.createdAt), text: t("nVolReq", { g: gl(r.group), h: reqHosp(r) }), go: "requests" });
+    });
+    if (state.canEdit) {
+      var pendV = state.volunteers.filter(function (v) { return !flagOf(v.uid).volApproved; });
+      if (pendV.length) out.push({ id: "apv", at: Math.max.apply(null, pendV.map(function (v) { return ms(v.createdAt); })), text: t("nAdminVol", { n: nf(pendV.length) }), go: "admin" });
+      var aggs = Object.keys(state.repAgg).map(function (k) { return state.repAgg[k]; });
+      if (aggs.length) out.push({ id: "arp", at: Math.max.apply(null, aggs.map(function (a) { return ms(a.at); })), text: t("nAdminRep", { n: nf(aggs.length) }), go: "admin" });
+    }
+    return out.sort(function (a, b) { return b.at - a.at; }).slice(0, 30);
+  }
+  function renderBell() {
+    state.notifs = buildNotifs();
+    var unread = state.notifs.filter(function (n) { return n.at > state.seenAt; }).length;
+    var dot = $("bellDot");
+    dot.hidden = !unread;
+    dot.textContent = unread > 9 ? nf(9) + "+" : nf(unread);
+    $("bellBtn").setAttribute("aria-expanded", state.notifOpen ? "true" : "false");
+    $("notifPanel").hidden = !state.notifOpen;
+    if (!state.notifOpen) return;
+    var box = $("notifList");
+    box.textContent = "";
+    if (!state.notifs.length) { box.append(h("p", { class: "hint" }, t("notifNone"))); return; }
+    state.notifs.forEach(function (n) {
+      var b = h("button", { class: "nitem" + (n.at > state.seenAtOpen ? " new" : "") + (n.bad ? " bad" : ""), type: "button" },
+        h("span", { class: "nd" }), h("span", { class: "t" }, n.text, n.at > 0 && n.at < Date.now() - 60000 ? h("small", null, timeAgo(new Date(n.at).toISOString())) : null));
+      b.addEventListener("click", function () { if (n.go) goTab(n.go); });
+      box.append(b);
+    });
+  }
+  function toggleNotifs() {
+    state.notifOpen = !state.notifOpen;
+    if (state.notifOpen) {
+      state.seenAtOpen = state.seenAt; state.seenAt = Date.now();
+      if (state.uid) lsSet("rb-seen-" + state.uid, String(state.seenAt));
+    }
+    renderBell();
+  }
+
+  /* ===== admin tab ===== */
+  var RESTORABLE = ["hospitals", "donors", "volunteers", "requests", "camps", "campRegs", "flags", "priv", "reports"];
+  state.open = {};
+  function adminSection(id, title, body, defOpen) {
+    var d = h("details", { class: "panel" }, h("summary", null, title), body);
+    d.open = id in state.open ? state.open[id] : !!defOpen;
+    d.addEventListener("toggle", function () { state.open[id] = d.open; });
+    return d;
+  }
+  function adminStats() {
+    var rs = function (s) { return state.requests.filter(function (r) { return reqStatus(r) === s; }).length; };
+    var urg = state.requests.filter(function (r) { return isOpen(r) && r.urgency === "urgent"; }).length;
+    var pend = state.volunteers.filter(function (v) { return !flagOf(v.uid).volApproved; }).length;
+    var blocked = Object.keys(state.raw.flags).filter(function (u) { return state.raw.flags[u].blocked; }).length;
+    var rows = [["stDonors", state.donors.length], ["stActive", state.donors.filter(donorReady).length], ["stReq", state.requests.length], ["stPending", rs("pending")], ["stAccepted", rs("accepted")], ["stDone", rs("done")], ["stCancelled", rs("cancelled")], ["stUrgent", urg], ["stCamps", state.camps.length], ["stVol", state.volunteers.length], ["stVolPend", pend], ["stHosp", state.hospitals.length], ["stRep", Object.keys(state.repAgg).length], ["stBlocked", blocked]];
+    return h("section", { class: "panel" }, h("h2", null, t("adminStatsT")),
+      h("div", { class: "stats" }, rows.map(function (p) { return h("div", { class: "stat" }, h("strong", null, allMainLoaded() ? nf(p[1]) : "–"), h("span", null, t(p[0]))); })),
+      h("p", { class: "adminhint" }, t("adminLiveNote")));
+  }
+  function adminVolBody() {
+    var vs = state.volunteers.slice().sort(function (a, b) { return (flagOf(a.uid).volApproved ? 1 : 0) - (flagOf(b.uid).volApproved ? 1 : 0); });
+    if (!vs.length) return h("p", { class: "hint" }, t("emptyVolT"));
+    return h("div", { class: "rows" }, vs.map(function (v) {
+      var ap = !!flagOf(v.uid).volApproved, ph = (state.raw.priv[v.uid] || {}).volunteer || "";
+      return h("div", { class: "row" },
+        h("div", { class: "grow" }, h("strong", null, v.name || ""), h("small", null, [S.bn["role_" + v.role] ? t("role_" + v.role) : "", distName(v.district), ph].filter(Boolean).join(" · "))),
+        ap ? pill(t("volApproved"), "ok") : pill(t("volPending"), "warn"),
+        v.active === false ? pill(t("volInactive"), "warn") : null,
+        actBtn(ap ? t("unapprove") : t("approve"), function () { return approveVol(v, !ap); }));
+    }));
+  }
+  function targetLabel(kind, tg, a) {
+    if (!tg) return a.label || "";
+    if (kind === "request") return gl(tg.group) + " · " + reqHosp(tg) + (tg.name ? " · " + tg.name : "");
+    if (kind === "camp") return tg.title || a.label || "";
+    return tg.name || a.label || "";
+  }
+  function adminReportBody() {
+    var aggs = Object.keys(state.repAgg).map(function (k) { return state.repAgg[k]; }).sort(function (a, b) { return b.n - a.n; });
+    if (!aggs.length) return h("p", { class: "hint" }, t("repNone"));
+    return h("div", { class: "rows" }, aggs.map(function (a) {
+      var tg = findTarget(a.kind, a.tuid, a.tkey);
+      return h("div", { class: "row" },
+        h("div", { class: "grow" }, h("strong", null, targetLabel(a.kind, tg, a)), h("small", null, t("repKind_" + a.kind) + (tg ? "" : " · " + t("repGone")))),
+        pill(t("reportN", { n: nf(a.n) }), "bad"),
+        tg ? twoStep(t("del"), t("sure"), function () { return deleteTarget(a.kind, a.tuid, a.tkey).then(function () { return dismissReports(a.k); }).then(function () { return logAdmin(a.kind + "_delete", a.k, a.label); }); }) : null,
+        tg ? blockBtn(a.tuid, a.label) : null,
+        actBtn(t("clearReports"), function () { return dismissReports(a.k); }));
+    }));
+  }
+  function usersList() {
+    var m = {};
+    function touch(uid, name) { var u = m[uid] || (m[uid] = { uid: uid, names: [], donor: false, vol: false, reqs: 0, camps: 0 }); if (name && u.names.indexOf(name) < 0) u.names.push(name); return u; }
+    state.donors.forEach(function (d) { touch(d.uid, d.name).donor = true; });
+    state.volunteers.forEach(function (v) { touch(v.uid, v.name).vol = true; });
+    state.requests.forEach(function (r) { touch(r.uid, r.name).reqs++; });
+    state.camps.forEach(function (c) { touch(c.uid, c.org).camps++; });
+    Object.keys(state.raw.flags).forEach(function (uid) { touch(uid, ""); });
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return (isBlocked(b.uid) ? 1 : 0) - (isBlocked(a.uid) ? 1 : 0); });
+  }
+  function adminUsersBody() {
+    var us = usersList();
+    if (!us.length) return h("p", { class: "hint" }, t("usersNone"));
+    return h("div", { class: "rows" }, us.map(function (u) {
+      var ph = state.raw.priv[u.uid] || {};
+      return h("div", { class: "row" },
+        h("div", { class: "grow" }, h("strong", null, u.names.join(", ") || t("unnamed")), h("small", null, "…" + String(u.uid).slice(-6) + (ph.donor || ph.volunteer ? " · " + (ph.donor || ph.volunteer) : ""))),
+        u.donor ? pill(t("roleDonor")) : null, u.vol ? pill(t("tVol")) : null,
+        u.reqs ? pill(t("nReqs", { n: nf(u.reqs) })) : null, u.camps ? pill(t("nCamps", { n: nf(u.camps) })) : null,
+        isBlocked(u.uid) ? pill(t("blockedPill"), "bad") : null,
+        blockBtn(u.uid, u.names[0] || ""));
+    }));
+  }
+  function adminLogBody() {
+    if (!state.logs.length) return h("p", { class: "hint" }, t("logNone"));
+    return h("div", { class: "rows" }, state.logs.slice(0, 50).map(function (l) {
+      return h("div", { class: "row" }, h("div", { class: "grow" }, h("strong", null, S.bn["act_" + l.action] ? t("act_" + l.action) : l.action), h("small", null, l.label || "")), pill(timeAgo(l.at), "quiet"));
+    }));
+  }
+  function backupData() {
+    var out = { app: "rokto-bondhu", version: 1, exportedAt: nowIso(), collections: {} };
+    RESTORABLE.forEach(function (c) { out.collections[c] = state.raw[c]; });
+    return out;
+  }
+  function doBackup() {
+    if (!state.dl) { toast(t("dlNo"), true); return Promise.resolve(); }
+    return state.dl.save({ filename: "rokto-bondhu-backup-" + todayStr() + ".json", data: JSON.stringify(backupData(), null, 1) }).then(function () {
+      toast(t("okBackup")); return logAdmin("backup", "", "");
+    }, function (e) { toast(t(e && e.code === "declined" ? "dlDeclined" : "dlFail"), true); });
+  }
+  function onRestoreFile(file) {
+    if (!file) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var j = JSON.parse(String(rd.result));
+        if (!j || j.app !== "rokto-bondhu" || !j.collections || typeof j.collections !== "object") throw new Error("bad");
+        var counts = {}, total = 0;
+        RESTORABLE.forEach(function (c) { var m = j.collections[c]; if (m && typeof m === "object") { counts[c] = Object.keys(m).length; total += counts[c]; } });
+        state.restore = { data: j, counts: counts, total: total, busy: false, msg: "" };
+      } catch (e) { state.restore = { error: true }; }
+      render();
+    };
+    rd.readAsText(file);
+  }
+  function doRestore() {
+    var rs = state.restore;
+    if (!rs || !rs.data || rs.busy || !state.db) return Promise.resolve();
+    rs.busy = true; rs.msg = "";
+    var jobs = [], done = 0, skipped = 0;
+    RESTORABLE.forEach(function (c) {
+      var m = rs.data.collections[c] || {};
+      Object.keys(m).forEach(function (id) { jobs.push([c, id, m[id]]); });
+    });
+    var chain = Promise.resolve();
+    jobs.forEach(function (j) {
+      chain = chain.then(function () {
+        var body = j[2];
+        if (!body || typeof body !== "object" || Array.isArray(body)) { skipped++; return; }
+        var ref;
+        try { ref = state.db.doc(j[0] + "/" + j[1]); } catch (e) { skipped++; return; }
+        return ref.set(body).then(function () { done++; if (done % 10 === 0) { rs.msg = t("restoreProg", { a: nf(done), b: nf(jobs.length) }); render(); } });
+      });
+    });
+    render();
+    return chain.then(function () {
+      rs.busy = false; rs.msg = t("restoreDone", { n: nf(done), s: nf(skipped) }); render();
+      return logAdmin("restore", "", done + " docs");
+    }, function (e) {
+      rs.busy = false; rs.msg = t("restoreFail", { a: nf(done) }); render(); throw e;
+    });
+  }
+  function adminBackupBody() {
+    var rs = state.restore, kids = [];
+    kids.push(h("p", { class: "note" }, t("backupExplain")));
+    kids.push(h("div", { class: "actions" }, state.dl ? actBtn(t("backupBtn"), doBackup, "primary") : h("span", { class: "hint" }, t("dlNo"))));
+    kids.push(h("p", { class: "hint" }, t("backupPrivate")));
+    var fi = h("input", { type: "file", id: "restoreFile", accept: "application/json,.json", "aria-label": t("restorePick") });
+    fi.addEventListener("change", function () { onRestoreFile(fi.files && fi.files[0]); });
+    kids.push(h("div", { class: "field" }, h("label", { for: "restoreFile" }, t("restorePick")), fi));
+    if (rs && rs.error) kids.push(h("p", { class: "err" }, t("restoreBad")));
+    if (rs && rs.data) {
+      var summary = RESTORABLE.filter(function (c) { return rs.counts[c]; }).map(function (c) { return c + ": " + nf(rs.counts[c]); }).join(", ");
+      kids.push(h("p", { class: "note" }, t("restoreSummary", { n: nf(rs.total) }) + " " + summary));
+      kids.push(h("p", { class: "hint" }, t("restoreWarn")));
+      if (!rs.busy) kids.push(h("div", { class: "actions" }, twoStep(t("restoreBtn"), t("sure"), doRestore)));
+    }
+    if (rs && rs.msg) kids.push(h("p", { class: "banner" }, rs.msg));
+    return h("div", { class: "info" }, kids);
+  }
+  function renderAdmin() {
+    var box = $("adminBox");
+    box.textContent = "";
+    if (!state.canEdit) { box.append(h("p", { class: "hint" }, t("adminOnly"))); return; }
+    var pend = state.volunteers.filter(function (v) { return !flagOf(v.uid).volApproved; }).length;
+    var reps = Object.keys(state.repAgg).length;
+    box.append(adminStats(),
+      adminSection("vol", t("admVol") + " (" + nf(state.volunteers.length) + ")", adminVolBody(), pend > 0),
+      adminSection("rep", t("admRep") + " (" + nf(reps) + ")", adminReportBody(), reps > 0),
+      adminSection("usr", t("admUsers"), adminUsersBody(), false),
+      adminSection("log", t("admLog"), adminLogBody(), false),
+      adminSection("bak", t("admBackup"), adminBackupBody(), false),
+      h("p", { class: "adminhint" }, t("adminHospHint")));
+  }
+
+  /* ===== main render ===== */
+  function render() {
+    refreshHospitalSel();
+    state.qEls = {};
+    if (state.tab === "admin" && !state.canEdit) state.tab = "home";
+    var tab = state.tab, isList = LISTS.indexOf(tab) >= 0;
+    var tl = { home: t("tHome"), requests: t("tReq"), donors: t("tDon"), camps: t("tCamp"), hospitals: t("tHosp"), volunteers: t("tVol"), info: t("tInfo"), admin: t("tAdmin") };
+    TABS.forEach(function (k) {
+      var n = LISTS.indexOf(k) >= 0 && state.loaded[k] ? " (" + nf(countOf(k)) + ")" : "";
+      $("tab-" + k).textContent = tl[k] + n;
+      $("tab-" + k).setAttribute("aria-selected", k === tab ? "true" : "false");
+    });
+    $("tab-admin").hidden = !state.canEdit;
+
+    var addKey = { requests: "addReq", donors: myDonor() ? "editProfile" : "addDon", camps: "addCamp", hospitals: "addHosp", volunteers: myVol() ? "editProfile" : "addVol" }[tab];
+    $("addBtn").textContent = addKey ? t(addKey) : "";
+    $("addBtn").hidden = !isList || !addKey || !canPost() || (tab === "hospitals" && !state.canEdit);
+    $("filters").hidden = !isList;
+    $("chips").hidden = !(tab === "requests" || tab === "donors");
+    $("compatWrap").hidden = !(tab === "donors" && state.group);
+    $("oldWrap").hidden = tab !== "requests";
+    $("mineWrap").hidden = !(tab === "requests" && state.uid);
+    $("availWrap").hidden = tab !== "donors";
+    $("fupz-wrap").hidden = !isList || !upzList(state.dist).length;
+    $("fkind-wrap").hidden = tab !== "hospitals";
+    $("nearRow").hidden = !(tab === "requests" || tab === "donors" || tab === "volunteers");
+    var hasArea = !!state.area.dist;
+    $("nearBtn").textContent = hasArea ? t("nearOn", { a: upzName(state.area.dist, state.area.upz) || distName(state.area.dist) }) : t("nearSet");
+    $("nearBtn").setAttribute("aria-pressed", state.near && hasArea ? "true" : "false");
+    $("areaEdit").hidden = !hasArea;
+    $("list").hidden = !isList;
+    $("status").hidden = !isList;
+    $("homeBox").hidden = tab !== "home";
+    $("infoBox").hidden = tab !== "info";
+    $("adminBox").hidden = tab !== "admin";
+    $("tabQuote").textContent = "";
+    if (tab === "requests" || tab === "donors") $("tabQuote").append(quoteCard(tab, "tint compact"));
+
+    var notice = $("notice");
+    if (state.dbMissing) { notice.textContent = t("noDb"); notice.hidden = false; }
+    else if (state.ready && !state.uid) { notice.textContent = t("noLogin"); notice.hidden = false; }
+    else if (meBlocked()) { notice.textContent = t("blockedNotice"); notice.hidden = false; }
+    else if (state.canWrite === false) { notice.textContent = t("noWrite"); notice.hidden = false; }
+    else notice.hidden = true;
+
+    var flaggedN = Object.keys(state.repAgg).length;
+    $("adminBar").hidden = !state.canEdit || !isList;
+    $("adminCount").textContent = flaggedN ? t("flagged", { n: nf(flaggedN) }) : "";
+    qa("#chips .chip").forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-g") === state.group ? "true" : "false"); });
+
+    var banner = $("banner");
+    banner.hidden = true;
+    var md = myDonor();
+    if (tab === "donors" && md && md.available !== false && donorState(md).kind === "due") { banner.textContent = t("remind", { name: md.name || "" }); banner.hidden = false; }
+
+    if (tab === "home") renderHome();
+    else if (tab === "admin") renderAdmin();
+    else if (isList) renderList();
+    renderFoot();
+    renderBell();
+  }
+
+
+  /* ===== selects and static text ===== */
+  function fillUpzSel(sel, dist, first) {
+    var v = sel.value;
+    sel.textContent = "";
+    sel.append(h("option", { value: "" }, first));
+    upzList(dist).forEach(function (x) { sel.append(h("option", { value: x[0] }, state.lang === "bn" ? x[1] : x[0])); });
+    sel.value = v;
+  }
+  function syncUpz(prefix) {
+    var d = $(prefix + "-district").value;
+    $(prefix + "-upz-wrap").hidden = !upzList(d).length;
+    fillUpzSel($(prefix + "-upazila"), d, t("choose"));
+  }
+  function fillKindSel(sel, allLabel) {
+    var v = sel.value;
+    sel.textContent = "";
+    if (allLabel) sel.append(h("option", { value: "" }, allLabel));
+    ["hospital", "clinic", "diagnostic"].forEach(function (k) { sel.append(h("option", { value: k }, t("kind_" + k))); });
+    sel.value = v || (allLabel ? "" : "hospital");
+  }
+  function fillSectorSel(sel) {
+    var v = sel.value;
+    sel.textContent = "";
+    sel.append(h("option", { value: "" }, t("sec_none")));
+    ["govt", "private"].forEach(function (k) { sel.append(h("option", { value: k }, t("sec_" + k))); });
+    sel.value = v;
+  }
+  function fillGroupSel(sel, first) {
+    var v = sel.value;
+    sel.textContent = "";
+    sel.append(h("option", { value: "" }, first || t("choose")));
+    GROUPS.forEach(function (g) { sel.append(h("option", { value: g }, gl(g))); });
+    sel.value = v;
+  }
+  function fillGenderSel(sel) {
+    var v = sel.value;
+    sel.textContent = "";
+    sel.append(h("option", { value: "" }, t("choose")));
+    ["male", "female", "other"].forEach(function (k) { sel.append(h("option", { value: k }, t("g_" + k))); });
+    sel.value = v;
+  }
+  function fillDistSel(sel, allLabel, onlyDiv) {
+    var v = sel.value;
+    sel.textContent = "";
+    sel.append(h("option", { value: "" }, allLabel));
+    DIVS.forEach(function (dv) {
+      if (onlyDiv && dv.en !== onlyDiv) return;
+      var og = h("optgroup", { label: state.lang === "bn" ? dv.bn : dv.en });
+      dv.d.forEach(function (x) { og.append(h("option", { value: x[0] }, state.lang === "bn" ? x[1] : x[0])); });
+      sel.append(og);
+    });
+    sel.value = v;
+  }
+  function fillDivSel(sel) {
+    var v = sel.value;
+    sel.textContent = "";
+    sel.append(h("option", { value: "" }, t("allDivisions")));
+    DIVS.forEach(function (dv) { sel.append(h("option", { value: dv.en }, state.lang === "bn" ? dv.bn : dv.en)); });
+    sel.value = v;
+  }
+  function fillUrgSel(sel) {
+    var v = sel.value || "urgent";
+    sel.textContent = "";
+    ["urgent", "today", "soon"].forEach(function (k) { sel.append(h("option", { value: k }, t(k))); });
+    sel.value = v;
+  }
+  function fillRoleSel(sel) {
+    var v = sel.value;
+    sel.textContent = "";
+    sel.append(h("option", { value: "" }, t("choose")));
+    ["find", "camp", "transport", "other"].forEach(function (k) { sel.append(h("option", { value: k }, t("role_" + k))); });
+    sel.value = v;
+  }
+  function buildChips() {
+    var chips = $("chips");
+    chips.textContent = "";
+    [""].concat(GROUPS).forEach(function (g) {
+      var b = h("button", { class: "chip", type: "button", "data-g": g, "aria-pressed": "false" }, g ? gl(g) : t("all"));
+      b.addEventListener("click", function () { state.group = g; render(); });
+      chips.append(b);
+    });
+  }
+  function refreshHospitalSel() {
+    var sel = $("rf-hsel"), dist = $("rf-district").value, upz = $("rf-upazila").value;
+    var list = !dist ? [] : state.hospitals.filter(function (x) { return x.district === dist && (!upz || x.upazila === upz); })
+      .sort(function (a, b) { return hospName(a).localeCompare(hospName(b)); });
+    /* rebuild the options only when they changed, so a snapshot never closes a dropdown the person has open */
+    var sig = state.lang + "|" + dist + "|" + upz + "|" + list.map(function (x) { return x.id + ":" + hospName(x); }).join(",");
+    if (sel.getAttribute("data-sig") !== sig) {
+      var prev = sel.value;
+      sel.textContent = "";
+      sel.append(h("option", { value: "" }, t("choose")));
+      list.forEach(function (x) { sel.append(h("option", { value: x.id }, hospName(x))); });
+      sel.append(h("option", { value: "__other" }, t("hospitalOther")));
+      var keep = Array.prototype.some.call(sel.options, function (o) { return o.value === prev; });
+      sel.value = keep ? prev : "";
+      sel.setAttribute("data-sig", sig);
+    }
+    var hasList = list.length > 0;
+    $("rf-hsel-wrap").hidden = !hasList;
+    $("rf-htext-wrap").hidden = hasList && sel.value !== "__other";
+    $("rf-htext-wrap").querySelector("label").textContent = t(hasList ? "hospitalManual" : "hospital");
+    var hd = state.hospitals.filter(function (x) { return x.id === sel.value; })[0];
+    $("rf-hinfo").textContent = hd ? [hd.address ? t("hospInfoAddr", { a: hd.address }) : "", hd.phone && hd.verified ? t("hospInfoPhone", { p: hd.phone }) : ""].filter(Boolean).join("   ") : "";
+  }
+  function syncAll() { syncUpz("rf"); syncUpz("df"); syncUpz("hf"); syncUpz("vf"); syncUpz("af"); refreshHospitalSel(); }
+  function setFormTitles() {
+    $("df-title").textContent = t(state.editDon ? "donEditTitle" : "donTitle");
+    $("df-submit").textContent = t(state.editDon ? "save" : "join");
+    $("vf-title").textContent = t(state.editVol ? "volEditTitle" : "volTitle");
+    $("vf-submit").textContent = t(state.editVol ? "save" : "join");
+    $("hf-submit").textContent = t(state.editHosp ? "save" : "post");
+  }
+  function applyLang() {
+    document.documentElement.lang = state.lang;
+    qa("[data-t]").forEach(function (el) { el.textContent = t(el.getAttribute("data-t")); });
+    qa("[data-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-ph"))); });
+    qa("[data-al]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-al"))); });
+    $("langBtn").textContent = state.lang === "bn" ? "English" : "বাংলা";
+    fillGroupSel($("rf-group")); fillGroupSel($("df-group")); fillGroupSel($("rg-group"), t("optional"));
+    fillUrgSel($("rf-urgency")); fillGenderSel($("df-gender"));
+    ["rf", "df", "cf", "hf", "vf", "af"].forEach(function (p) { fillDistSel($(p + "-district"), t("choose")); });
+    fillRoleSel($("vf-role"));
+    fillKindSel($("hf-kind")); fillKindSel($("fkind"), t("allKinds")); $("fkind").value = state.kind;
+    fillSectorSel($("hf-sector"));
+    fillDivSel($("fdiv")); $("fdiv").value = state.div;
+    syncAll();
+    fillDistSel($("fdist"), t("allDistricts"), state.div); $("fdist").value = state.dist;
+    fillUpzSel($("fupz"), state.dist, t("allUpazilas")); $("fupz").value = state.upz;
+    buildChips(); buildInfo(); setFormTitles(); render();
+  }
+
+  /* ===== forms ===== */
+  var FORMS = { requests: "reqForm", donors: "donForm", camps: "campForm", hospitals: "hospForm", volunteers: "volForm", reg: "regForm", area: "areaForm" };
+  function closeForms() {
+    Object.keys(FORMS).forEach(function (k) { $(FORMS[k]).hidden = true; });
+    state.editHosp = null; state.editDon = false; state.editVol = false; state.regCamp = null;
+    setFormTitles();
+  }
+  function firstField(formId) { var f = $(formId).querySelector("input, select, textarea"); if (f) f.focus(); }
+  function prefillReq() {
+    $("rf-needby").min = todayStr();
+    if (!$("rf-needby").value) $("rf-needby").value = todayStr();
+    var last = state.requests.filter(isMine)[0], md = myDonor(), ph = state.raw.priv[state.uid] || {};
+    if (!$("rf-name").value) $("rf-name").value = last ? (last.name || "") : (md ? (md.name || "") : "");
+    if (!$("rf-phone").value) $("rf-phone").value = last ? (last.phone || "") : (ph.donor || "");
+  }
+  function openForm(key) {
+    closeForms();
+    $(FORMS[key]).hidden = false;
+    if (key === "requests") prefillReq();
+    firstField(FORMS[key]);
+  }
+  function openDonorForm() {
+    closeForms();
+    var d = myDonor(), ph = state.raw.priv[state.uid] || {};
+    state.editDon = !!d;
+    $("donForm").hidden = false;
+    $("donForm").reset();
+    if (d) {
+      $("df-name").value = d.name || ""; $("df-age").value = ph.age || ""; $("df-gender").value = ph.gender || "";
+      $("df-group").value = d.group || ""; $("df-district").value = d.district || ""; syncUpz("df"); $("df-upazila").value = d.upazila || "";
+      $("df-area").value = d.area || ""; $("df-phone").value = ph.donor || d.phone || ""; $("df-last").value = d.last || "";
+      $("df-count").value = Number(d.count) || 0; $("df-note").value = d.note || "";
+      $("df-consent").checked = d.consent === true; $("df-share").checked = !!d.phone;
+    } else { syncUpz("df"); $("df-count").value = 0; }
+    $("df-last").max = todayStr();
+    setFormTitles();
+    $("df-name").focus();
+  }
+  function openVolForm() {
+    closeForms();
+    var v = myVol(), ph = state.raw.priv[state.uid] || {};
+    state.editVol = !!v;
+    $("volForm").hidden = false;
+    $("volForm").reset();
+    if (v) {
+      $("vf-name").value = v.name || ""; $("vf-role").value = v.role || ""; $("vf-district").value = v.district || ""; syncUpz("vf"); $("vf-upazila").value = v.upazila || "";
+      $("vf-area").value = v.area || ""; $("vf-phone").value = ph.volunteer || ""; $("vf-note").value = v.note || "";
+      $("vf-active").checked = v.active !== false; $("vf-consent").checked = v.consent === true;
+    } else { syncUpz("vf"); $("vf-active").checked = true; }
+    setFormTitles();
+    $("vf-name").focus();
+  }
+  function editHospital(x) {
+    closeForms();
+    state.editHosp = x.id;
+    $("hospForm").hidden = false;
+    $("hf-name").value = x.name || ""; $("hf-namebn").value = x.nameBn || "";
+    $("hf-district").value = x.district || ""; syncUpz("hf"); $("hf-upazila").value = x.upazila || "";
+    $("hf-kind").value = x.kind || "hospital"; $("hf-sector").value = x.sector || "";
+    $("hf-address").value = x.address || ""; $("hf-phone").value = x.phone || ""; $("hf-map").value = x.mapUrl || ""; $("hf-note").value = x.note || "";
+    setFormTitles();
+    $("hf-name").focus();
+  }
+  function openRegForm(c) {
+    closeForms();
+    state.regCamp = c.id;
+    $("regForm").hidden = false;
+    $("rg-camp").textContent = (c.title || "") + " · " + fmtDate(c.date, FULLD);
+    var md = myDonor();
+    if (md) { $("rg-name").value = md.name || ""; $("rg-group").value = md.group || ""; }
+    $("rg-err").textContent = "";
+    $("rg-name").focus();
+  }
+  function openAreaForm() {
+    closeForms();
+    $("areaForm").hidden = false;
+    $("af-district").value = state.area.dist || ""; syncUpz("af"); $("af-upazila").value = state.area.upz || "";
+    $("af-err").textContent = "";
+    $("af-district").focus();
+  }
+
+  function fail(errId, msg, fieldId) { $(errId).textContent = msg; if (fieldId) $(fieldId).focus(); }
+  function val(id) { return $(id).value.trim(); }
+  function onSubmit(formId, errId, btnId, gate, build, save, okKey) {
+    $(formId).addEventListener("submit", function (e) {
+      e.preventDefault();
+      $(errId).textContent = "";
+      if (!gate()) return fail(errId, t(meBlocked() ? "blockedNotice" : "eNoSave"));
+      var res = build();
+      if (res.error) return fail(errId, t(res.error, res.vars), res.field);
+      var btn = $(btnId); btn.disabled = true;
+      Promise.resolve().then(function () { return save(res.data); }).then(function (msgKey) {
+        $(formId).reset(); closeForms(); syncAll();
+        $("rf-urgency").value = "urgent"; $("rf-bags").value = 1; $("df-count").value = 0; $("vf-active").checked = true;
+        toast(t(typeof msgKey === "string" ? msgKey : okKey));
+      }, function (er) { fail(errId, writeErr(er)); }).then(function () { btn.disabled = false; });
+    });
+  }
+
+  /* ---- blood request ---- */
+  onSubmit("reqForm", "rf-err", "rf-submit", canPost, function () {
+    var phone = normPhone(val("rf-phone"));
+    if (!val("rf-group")) return { error: "eGroup", field: "rf-group" };
+    if (!val("rf-district")) return { error: "eDist", field: "rf-district" };
+    var hs = val("rf-hsel"), hd = null, hname = "";
+    if (hs && hs !== "__other") {
+      hd = findHosp(hs);
+      hname = hd ? (hd.name || hd.nameBn || "") : "";
+    } else hname = val("rf-hospital");
+    if (!hname) {
+      var pick = !$("rf-hsel-wrap").hidden && hs !== "__other";
+      return { error: pick ? "eHospPick" : "eHosp", field: pick ? "rf-hsel" : "rf-hospital" };
+    }
+    if (!val("rf-name")) return { error: "eCName", field: "rf-name" };
+    if (!phoneOk(phone)) return { error: "ePhone", field: "rf-phone" };
+    var need = val("rf-needby");
+    if (!validYmd(need) || need < todayStr()) return { error: "eNeedBy", field: "rf-needby" };
+    var group = val("rf-group"), mineOpen = state.requests.filter(function (r) { return isMine(r) && isOpen(r); });
+    if (mineOpen.length >= MAX_OPEN) return { error: "eLimit", vars: { n: nf(MAX_OPEN) } };
+    var dup = mineOpen.some(function (r) {
+      var same = hd ? r.hospitalId === hd.id : (!r.hospitalId && String(r.hospital || "").toLowerCase() === hname.toLowerCase());
+      return r.group === group && same && Date.now() - Date.parse(r.createdAt) < 864e5;
+    });
+    if (dup) return { error: "eDup" };
+    var bags = Math.min(20, Math.max(1, parseInt(normDigits($("rf-bags").value), 10) || 1));
+    return { data: { group: group, bags: bags, urgency: val("rf-urgency"), neededBy: need, hospital: hname.slice(0, 120), hospitalId: hd ? hd.id : "", district: val("rf-district"), upazila: val("rf-upazila"), area: val("rf-area").slice(0, 80), detail: val("rf-detail").slice(0, 160), patient: val("rf-patient").slice(0, 60), name: val("rf-name").slice(0, 80), phone: phone, note: val("rf-note").slice(0, 400), status: "pending", createdAt: nowIso() } };
+  }, function (data) { return putItem("requests", state.uid, newKey(), data); }, "okReq");
+
+  /* ---- donor profile (one per account; edit and close are on the card) ---- */
+  onSubmit("donForm", "df-err", "df-submit", canPost, function () {
+    var phone = normPhone(val("df-phone"));
+    if (!val("df-name")) return { error: "eYName", field: "df-name" };
+    var age = parseInt(normDigits($("df-age").value), 10);
+    if (!(age >= 18 && age <= 60)) return { error: "eAge", field: "df-age" };
+    if (!val("df-gender")) return { error: "eGender", field: "df-gender" };
+    if (!val("df-group")) return { error: "eGroup", field: "df-group" };
+    if (!val("df-district")) return { error: "eDist", field: "df-district" };
+    if (!phoneOk(phone)) return { error: "ePhone", field: "df-phone" };
+    var last = val("df-last");
+    if (last && (!validYmd(last) || last > todayStr())) return { error: "eLast", field: "df-last" };
+    var cnt = Math.min(200, Math.max(0, parseInt(normDigits($("df-count").value), 10) || 0));
+    if (!last && cnt > 0) return { error: "eLastNeeded", field: "df-last" };
+    if (last && cnt < 1) cnt = 1;
+    if (!$("df-consent").checked) return { error: "eConsent", field: "df-consent" };
+    var gender = val("df-gender");
+    /* public record: no age, no gender. It keeps only the gap in months that the countdown needs. */
+    return { data: { pub: { name: val("df-name").slice(0, 80), gap: intervalMonths({ gender: gender }), group: val("df-group"), district: val("df-district"), upazila: val("df-upazila"), area: val("df-area").slice(0, 80), last: last, count: cnt, note: val("df-note").slice(0, 400), consent: true }, age: age, gender: gender, phone: phone, share: $("df-share").checked } };
+  }, function (x) {
+    var me = state.uid, edit = state.editDon;
+    return docUpdate("donors/" + me, function (old) {
+      var doc = Object.assign({}, old || {}, x.pub, { updatedAt: nowIso(), phoneShared: !!x.share });
+      if (!old) { doc.createdAt = nowIso(); doc.available = true; }
+      if (x.share) doc.phone = x.phone; else delete doc.phone;
+      delete doc.age; delete doc.gender;
+      return doc;
+    }).then(function () {
+      return docUpdate("priv/" + me, function (cur) { var p = cur || {}; p.donor = x.phone; p.age = x.age; p.gender = x.gender; p.updatedAt = nowIso(); return p; });
+    }).then(function () { return edit ? "okDonSaved" : "okDon"; });
+  }, "okDon");
+
+  /* ---- volunteer profile ---- */
+  onSubmit("volForm", "vf-err", "vf-submit", canPost, function () {
+    var phone = normPhone(val("vf-phone"));
+    if (!val("vf-name")) return { error: "eYName", field: "vf-name" };
+    if (!val("vf-role")) return { error: "eRole", field: "vf-role" };
+    if (!val("vf-district")) return { error: "eDist", field: "vf-district" };
+    if (!phoneOk(phone)) return { error: "ePhone", field: "vf-phone" };
+    if (!$("vf-consent").checked) return { error: "eConsent", field: "vf-consent" };
+    return { data: { pub: { name: val("vf-name").slice(0, 80), role: val("vf-role"), district: val("vf-district"), upazila: val("vf-upazila"), area: val("vf-area").slice(0, 80), note: val("vf-note").slice(0, 400), active: $("vf-active").checked, consent: true }, phone: phone } };
+  }, function (x) {
+    var me = state.uid, edit = state.editVol;
+    return docUpdate("volunteers/" + me, function (old) {
+      var doc = Object.assign({}, old || {}, x.pub, { updatedAt: nowIso() });
+      delete doc.phone;
+      if (!old) doc.createdAt = nowIso();
+      return doc;
+    }).then(function () {
+      return docUpdate("priv/" + me, function (cur) { var p = cur || {}; p.volunteer = x.phone; p.updatedAt = nowIso(); return p; });
+    }).then(function () { return edit ? "okVolSaved" : "okVol"; });
+  }, "okVol");
+
+  /* ---- camp ---- */
+  onSubmit("campForm", "cf-err", "cf-submit", canPost, function () {
+    var phone = normPhone(val("cf-phone"));
+    if (!val("cf-title")) return { error: "eTitle", field: "cf-title" };
+    if (!val("cf-date")) return { error: "eDate", field: "cf-date" };
+    if (!val("cf-district")) return { error: "eDist", field: "cf-district" };
+    if (!val("cf-place")) return { error: "ePlace", field: "cf-place" };
+    if (phone && !phoneOk(phone)) return { error: "ePhone", field: "cf-phone" };
+    return { data: { title: val("cf-title").slice(0, 120), date: val("cf-date"), time: val("cf-time").slice(0, 60), district: val("cf-district"), place: val("cf-place").slice(0, 120), org: val("cf-org").slice(0, 80), phone: phone, note: val("cf-note").slice(0, 400), createdAt: nowIso() } };
+  }, function (data) { return putItem("camps", state.uid, newKey(), data); }, "okCamp");
+
+  /* ---- hospital (admin only) ---- */
+  onSubmit("hospForm", "hf-err", "hf-submit", function () { return !!(state.db && state.canEdit); }, function () {
+    var phone = normPhone(val("hf-phone")), map = val("hf-map");
+    if (!val("hf-name")) return { error: "eHName", field: "hf-name" };
+    if (!val("hf-district")) return { error: "eDist", field: "hf-district" };
+    if (phone && !phoneOk(phone)) return { error: "ePhone", field: "hf-phone" };
+    if (map && !/^https:\/\//i.test(map)) return { error: "eMap", field: "hf-map" };
+    var nm = val("hf-name").toLowerCase(), dist = val("hf-district");
+    var dup = state.hospitals.some(function (x) { return x.id !== state.editHosp && x.district === dist && String(x.name || "").trim().toLowerCase() === nm; });
+    if (dup) return { error: "eHospDup", field: "hf-name" };
+    return { data: { name: val("hf-name").slice(0, 120), nameBn: val("hf-namebn").slice(0, 120), district: dist, upazila: val("hf-upazila"), kind: val("hf-kind") || "hospital", sector: val("hf-sector"), address: val("hf-address").slice(0, 160), phone: phone, mapUrl: map.slice(0, 300), note: val("hf-note").slice(0, 400) } };
+  }, function (data) {
+    if (state.editHosp) {
+      var id = state.editHosp;
+      return state.db.doc("hospitals/" + id).update(data).then(function () { return logAdmin("hospital_edit", "hospitals/" + id, data.name); }).then(function () { return "okHospSaved"; });
+    }
+    data.uid = state.uid; data.createdAt = nowIso(); data.verified = false;
+    return state.db.collection("hospitals").add(data).then(function () { return logAdmin("hospital_add", "hospitals", data.name); }).then(function () { return "okHosp"; });
+  }, "okHosp");
+
+  /* ---- camp registration ---- */
+  onSubmit("regForm", "rg-err", "rg-submit", canPost, function () {
+    var cid = state.regCamp, c = state.camps.filter(function (x) { return x.id === cid; })[0];
+    if (!c || c.date < todayStr()) return { error: "eRegPast" };
+    if (!val("rg-name")) return { error: "eYName", field: "rg-name" };
+    return { data: { cid: cid, name: val("rg-name").slice(0, 80), group: val("rg-group"), at: nowIso() } };
+  }, function (x) { return putItem("campRegs", state.uid, x.cid, { name: x.name, group: x.group, at: x.at }); }, "okReg");
+
+  /* ---- my area (kept on this phone only) ---- */
+  $("areaForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!val("af-district")) return fail("af-err", t("eDist"), "af-district");
+    state.area = { dist: val("af-district"), upz: val("af-upazila") };
+    state.near = true;
+    lsSet("rb-area", JSON.stringify(state.area));
+    closeForms(); render(); toast(t("okArea"));
+  });
+  $("af-clear").addEventListener("click", function () {
+    state.area = { dist: "", upz: "" }; state.near = false; lsSet("rb-area", "");
+    closeForms(); render();
+  });
+
+  ["rf", "df", "cf", "hf", "vf", "rg", "af"].forEach(function (p) { $(p + "-cancel").addEventListener("click", closeForms); });
+  $("addBtn").addEventListener("click", function () {
+    var key = state.tab, f = $(FORMS[key]);
+    if (!f.hidden) closeForms();
+    else if (key === "donors") openDonorForm();
+    else if (key === "volunteers") openVolForm();
+    else openForm(key);
+  });
+
+  /* ===== tabs, filters, language ===== */
+  TABS.forEach(function (k) { $("tab-" + k).addEventListener("click", function () { goTab(k); }); });
+  $("bellBtn").addEventListener("click", toggleNotifs);
+  $("q").addEventListener("input", function () { state.q = this.value; render(); });
+  $("fdiv").addEventListener("change", function () {
+    state.div = this.value; state.dist = ""; state.upz = "";
+    fillDistSel($("fdist"), t("allDistricts"), state.div); $("fdist").value = "";
+    fillUpzSel($("fupz"), "", t("allUpazilas")); $("fupz").value = "";
+    render();
+  });
+  $("fdist").addEventListener("change", function () {
+    state.dist = this.value; state.upz = "";
+    fillUpzSel($("fupz"), state.dist, t("allUpazilas")); $("fupz").value = "";
+    render();
+  });
+  $("fupz").addEventListener("change", function () { state.upz = this.value; render(); });
+  $("fkind").addEventListener("change", function () { state.kind = this.value; render(); });
+  $("rf-district").addEventListener("change", function () { syncUpz("rf"); refreshHospitalSel(); });
+  $("rf-upazila").addEventListener("change", refreshHospitalSel);
+  $("rf-hsel").addEventListener("change", refreshHospitalSel);
+  ["df", "hf", "vf", "af"].forEach(function (p) { $(p + "-district").addEventListener("change", function () { syncUpz(p); }); });
+  $("compat").addEventListener("change", function () { state.compat = this.checked; render(); });
+  $("showOld").addEventListener("change", function () { state.showOld = this.checked; render(); });
+  $("onlyMine").addEventListener("change", function () { state.mine = this.checked; render(); });
+  $("onlyFlag").addEventListener("change", function () { state.onlyFlag = this.checked; render(); });
+  $("onlyAvail").addEventListener("change", function () { state.onlyAvail = this.checked; render(); });
+  $("nearBtn").addEventListener("click", function () { if (!state.area.dist) openAreaForm(); else { state.near = !state.near; render(); } });
+  $("areaEdit").addEventListener("click", openAreaForm);
+  $("langBtn").addEventListener("click", function () {
+    state.lang = state.lang === "bn" ? "en" : "bn";
+    lsSet("rb-lang", state.lang);
+    applyLang();
+  });
+
+
+  /* ===== live data, start-up and timers ===== */
+  var renderTimer = 0, slowTimer = 0;
+  function renderSoon(delay) {
+    if (renderTimer) return;
+    renderTimer = setTimeout(function () {
+      renderTimer = 0;
+      var a = document.activeElement;
+      if (a && a.id === "restoreFile") { renderSoon(1500); return; } /* a rebuild would reset an open file picker */
+      render();
+    }, delay || 80);
+  }
+  function setRaw(name, map, fromCache) {
+    state.raw[name] = map;
+    state.failed[name] = false;
+    derive(name);
+    if (!fromCache) state.loaded[name] = true;
+    if (allMainLoaded()) { state.slow = false; clearTimeout(slowTimer); }
+    renderSoon();
+  }
+  /* A failed listener never counts as "loaded": writes stay off, so an empty copy can never overwrite real data. */
+  function subscribe(name) {
+    var db = state.db;
+    var onErr = function () { state.failed[name] = true; renderSoon(); };
+    if (!state.canEdit && (name === "priv" || name === "reports")) {
+      /* these two hold other people's private details: an ordinary viewer listens to their own document only */
+      if (!state.uid) { state.loaded[name] = true; return; }
+      db.doc(name + "/" + state.uid).onSnapshot(function (snap) {
+        var m = {};
+        if (snap.exists) m[snap.id] = snap.data();
+        setRaw(name, m, snap.metadata.fromCache);
+      }, onErr);
+      return;
+    }
+    var q = name === "adminLog" ? db.collection(name).orderBy("at", "desc").limit(200) : db.collection(name).limit(1000);
+    q.onSnapshot(function (snap) {
+      var m = {};
+      snap.docs.forEach(function (d) { m[d.id] = d.data(); });
+      setRaw(name, m, snap.metadata.fromCache);
+    }, onErr);
+  }
+
+  function use(n) {
+    try {
+      var p = window.claude && window.claude.use ? window.claude.use(n) : null;
+      return Promise.resolve(p).then(function (x) { return x || null; }, function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function setDateLimits() {
+    var td = todayStr();
+    $("df-last").max = td; $("cf-date").min = td; $("rf-needby").min = td;
+  }
+
+  state.today = todayStr();
+  setDateLimits();
+  applyLang();
+  slowTimer = setTimeout(function () {
+    if (!allMainLoaded() && !state.dbMissing) { state.slow = true; render(); }
+  }, 10000);
+
+  Promise.all([use("db"), use("user"), use("downloads")]).then(function (r) {
+    var user = r[1];
+    state.dl = r[2] && typeof r[2].save === "function" ? r[2] : null;
+    return Promise.all([user ? user.id() : null, user ? user.canEdit() : false, user ? user.can("data.write") : null]).then(function (v) {
+      state.db = r[0];
+      state.dbMissing = !r[0];
+      state.uid = v[0] || null;
+      state.canEdit = !!v[1];
+      state.canWrite = v[2];
+      var seen = state.uid ? lsGet("rb-seen-" + state.uid) : null;
+      state.seenAt = seen ? Number(seen) || 0 : Date.now(); /* a first visit starts with nothing marked new */
+      if (state.uid && !seen) lsSet("rb-seen-" + state.uid, String(state.seenAt));
+      state.ready = true;
+      if (!state.dbMissing) RAWS.forEach(function (n) { if (n !== "adminLog" || state.canEdit) subscribe(n); });
+      render();
+    });
+  }).catch(function () { state.dbMissing = true; state.ready = true; render(); });
+
+  /* a new day: the date limits, the countdowns and the "needed by" dates all depend on today */
+  function checkDay() {
+    var d = todayStr();
+    if (d === state.today) return;
+    state.today = d; setDateLimits(); render();
+  }
+  setInterval(checkDay, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) checkDay(); });
+
+  var calm = false;
+  try { calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  if (!calm) setInterval(function () { if (!document.hidden) Object.keys(state.qEls).forEach(rotateQuote); }, 14000);
+
+})();
+
+</script>
+</body>
+</html>
