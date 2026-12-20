@@ -2785,8 +2785,26 @@ input[type="file"] { padding: 8px; }
   try { calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   if (!calm) setInterval(function () { if (!document.hidden) Object.keys(state.qEls).forEach(rotateQuote); }, 14000);
 
+  window.__app = { state: state };
+
 })();
 
+</script>
+<script>
+(function () {
+  "use strict";
+  var box = document.createElement("div");
+  box.style.cssText = "position:fixed;left:4px;top:4px;z-index:99999;background:#000;color:#0f0;font:10px monospace;padding:6px;max-width:92vw;white-space:pre-wrap;opacity:.9;border-radius:6px;";
+  document.body.appendChild(box);
+  setInterval(function () {
+    try {
+      var s = window.__app && window.__app.state;
+      if (!s) { box.textContent = "DEBUG: no state yet"; return; }
+      box.textContent = "DEBUG dbMissing=" + s.dbMissing + " ready=" + s.ready + " uid=" + s.uid +
+        " loaded=" + JSON.stringify(s.loaded) + " failed=" + JSON.stringify(s.failed);
+    } catch (e) { box.textContent = "DEBUG err " + e; }
+  }, 1000);
+})();
 </script>
 </body>
 </html>
