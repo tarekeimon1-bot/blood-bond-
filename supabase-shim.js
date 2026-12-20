@@ -11,7 +11,6 @@
   var sb = window.supabase.createClient(window.__SB_URL, window.__SB_KEY, {
     auth: { persistSession: true, autoRefreshToken: true }
   });
-  window.__sb = sb; /* temporary: lets a debug script run a raw test query */
 
   var ADMIN_EMAILS_HINT = "প্রশাসক হলে ইমেইল দিন:";
   var uidReady = (function () {
