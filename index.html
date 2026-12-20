@@ -1261,9 +1261,10 @@ input[type="file"] { padding: 8px; }
   }
   function writeErr(e) {
     var c = e && e.code;
-    if (c === "invalid_argument" || c === "not_granted") return t("wErrPerm");
-    if (c === "quota_exceeded") return t("wErrQuota");
-    return t("wErrGen");
+    var dbg = " [DEBUG code=" + (c || "none") + " msg=" + ((e && e.message) || (e && e.toString && e.toString()) || "n/a") + "]";
+    if (c === "invalid_argument" || c === "not_granted") return t("wErrPerm") + dbg;
+    if (c === "quota_exceeded") return t("wErrQuota") + dbg;
+    return t("wErrGen") + dbg;
   }
   function copyText(text, srcEl, btn, label) {
     var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = label; }, 2000); };
