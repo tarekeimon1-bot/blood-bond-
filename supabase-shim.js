@@ -113,8 +113,9 @@
   var ADMIN_CACHE = null;
   function isAdmin(uid) {
     if (!uid) return Promise.resolve(false);
-    return sb.from("admins").select("user_id").eq("user_id", uid).maybeSingle()
-      .then(function (r) { return !!(r.data && r.data.user_id); }, function () { return false; });
+    /* calls the security-definer SQL function instead of querying admins directly —
+       the admins table itself stays unreadable to ordinary clients */
+    return sb.rpc("is_admin").then(function (r) { return !!(r.data); }, function () { return false; });
   }
   var user = {
     id: function () { return uidReady.then(function (u) { return u.id; }); },

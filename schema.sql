@@ -35,6 +35,8 @@ alter table public.kv enable row level security;
 -- টেবিল-লেভেল অনুমতি (RLS নীতির পাশাপাশি এটাও লাগবে, নাহলে "permission denied for table kv" আসবে)
 grant usage on schema public to anon, authenticated;
 grant select, insert, update, delete on public.kv to anon, authenticated;
+-- এটা না থাকলে "কে অ্যাডমিন" তা চেক করা যাবে না (admins টেবিল নিজে কাউকে পড়তে দেওয়া হয় না)
+grant execute on function public.is_admin() to anon, authenticated;
 
 -- পাবলিক-পঠনযোগ্য তালিকা (সবাই দেখতে পারবে, sign-in করা থাকলেই): hospitals, flags, donors, volunteers, requests, camps, campRegs
 create policy kv_select_public on public.kv
